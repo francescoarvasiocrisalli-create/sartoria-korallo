@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sartoria Korallo · Milano</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --t:#025468;--tm:#036a82;--tg:rgba(2,84,104,.1);
+  --gold:#b8965a;
+  --cr:#f8f4ef;--crd:#efe9e0;
+  --w:#fff;--ink:#1c1c1c;--inm:#4a4a4a;--ins:#888;
+  --bd:#ede7de;
+  --red:#b33a3a;--redbg:#fceaea;
+  --gr:#2d7a4f;--grbg:#e8f5ee;
+  --wa:#b07200;--wabg:#fff4e0;
+  --r:10px;--rl:14px;
+  --sh:0 2px 10px rgba(2,84,104,.08);--shl:0 8px 28px rgba(2,84,104,.13);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:DM Sans,sans-serif;background:var(--cr);color:var(--ink);min-height:100vh;display:flex;font-size:13.5px;}
+
+/* SIDEBAR */
+.sb{width:220px;min-height:100vh;background:var(--t);position:fixed;left:0;top:0;bottom:0;z-index:100;display:flex;flex-direction:column;}
+.sb-top{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1);text-align:center;}
+.sb-name{font-family:Cormorant Garamond,serif;font-size:21px;font-weight:500;color:#fff;letter-spacing:.04em;line-height:1.15;}
+.sb-city{font-size:9px;letter-spacing:.3em;color:rgba(255,255,255,.45);text-transform:uppercase;margin-top:2px;}
+.sb-line{width:36px;height:1px;background:var(--gold);margin:8px auto 0;}
+.ns{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.3);padding:14px 18px 4px;}
+.nl{display:flex;align-items:center;gap:9px;padding:9px 18px;color:rgba(255,255,255,.6);font-size:12.5px;cursor:pointer;transition:all .14s;border-left:3px solid transparent;user-select:none;}
+.nl:hover{color:#fff;background:rgba(255,255,255,.06);}
+.nl.on{color:#fff;background:rgba(255,255,255,.1);border-left-color:var(--gold);font-weight:500;}
+.nl svg{flex-shrink:0;opacity:.7;} .nl.on svg{opacity:1;}
+.sb-foot{margin-top:auto;padding:12px 18px;border-top:1px solid rgba(255,255,255,.08);font-size:10px;color:rgba(255,255,255,.22);}
+
+/* MAIN */
+.main{margin-left:220px;flex:1;display:flex;flex-direction:column;}
+.topbar{background:#fff;height:58px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:50;}
+.ptitle{font-family:Cormorant Garamond,serif;font-size:22px;font-weight:500;color:var(--t);}
+.tbr{display:flex;gap:8px;}
+.content{padding:22px 26px;flex:1;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:7px;font-family:DM Sans,sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;transition:all .14s;border:none;white-space:nowrap;}
+.bp{background:var(--t);color:#fff;} .bp:hover{background:var(--tm);transform:translateY(-1px);box-shadow:0 4px 12px rgba(2,84,104,.25);}
+.bg{background:var(--gold);color:#fff;} .bg:hover{filter:brightness(1.08);}
+.bok{background:var(--gr);color:#fff;} .bok:hover{filter:brightness(1.1);}
+.bo{background:transparent;color:var(--t);border:1.5px solid var(--t);} .bo:hover{background:var(--t);color:#fff;}
+.bh{background:transparent;color:var(--inm);border:1.5px solid var(--bd);} .bh:hover{background:var(--crd);}
+.bd{background:var(--redbg);color:var(--red);border:none;} .bd:hover{background:var(--red);color:#fff;}
+.bw{background:var(--wabg);color:var(--wa);} .bw:hover{background:var(--wa);color:#fff;}
+.sm{padding:5px 10px;font-size:11.5px;} .xs{padding:3px 8px;font-size:11px;}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin-bottom:22px;}
+.sc{background:#fff;border-radius:var(--r);padding:15px 16px;border:1px solid var(--bd);position:relative;overflow:hidden;}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--t);}
+.sc.sg::after{background:var(--gold);} .sc.sr::after{background:var(--red);} .sc.sv::after{background:var(--gr);}
+.sl{font-size:9.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;color:var(--ins);margin-bottom:6px;}
+.sv2{font-family:Cormorant Garamond,serif;font-size:32px;font-weight:500;color:var(--t);line-height:1;}
+.sc.sg .sv2{color:var(--gold);} .sc.sr .sv2{color:var(--red);} .sc.sv .sv2{color:var(--gr);}
+.ssub{font-size:11px;color:var(--ins);margin-top:2px;}
+
+/* CARD */
+.card{background:#fff;border-radius:var(--rl);border:1px solid var(--bd);overflow:hidden;margin-bottom:18px;box-shadow:var(--sh);}
+.ch{padding:13px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.ct{font-family:Cormorant Garamond,serif;font-size:17px;font-weight:500;color:var(--t);}
+.cb{padding:16px 18px;}
+
+/* TABLE */
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:#f9f6f1;}
+th{font-size:10px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ins);padding:9px 13px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap;}
+td{padding:10px 13px;font-size:13px;border-bottom:1px solid #f5f0ea;vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#faf7f3;}
+
+/* BADGE */
+.bx{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap;}
+.bx::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.6;}
+.blav{background:var(--wabg);color:var(--wa);}
+.bpro{background:var(--grbg);color:var(--gr);}
+.bcon{background:#e3f0f5;color:var(--t);}
+.bann{background:var(--redbg);color:var(--red);}
+.brit{background:#f0e8f5;color:#6a2d8a;}
+.bdom{background:#fff0e0;color:#b07200;}
+.bsar{background:#e8eef8;color:#1a4a8a;}
+.bdone{background:var(--grbg);color:var(--gr);}
+
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fr{display:grid;gap:13px;}
+.c2{grid-template-columns:1fr 1fr;} .c3{grid-template-columns:1fr 1fr 1fr;} .c4{grid-template-columns:1fr 1fr 1fr 1fr;}
+.s2{grid-column:span 2;} .sall{grid-column:1/-1;}
+label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ins);}
+input,select,textarea{font-family:DM Sans,sans-serif;font-size:13px;padding:8px 10px;border:1.5px solid var(--bd);border-radius:7px;background:#fff;color:var(--ink);transition:border-color .14s,box-shadow .14s;outline:none;width:100%;}
+input:focus,select:focus,textarea:focus{border-color:var(--t);box-shadow:0 0 0 3px var(--tg);}
+textarea{resize:vertical;min-height:72px;}
+.sh2{font-family:Cormorant Garamond,serif;font-size:15px;font-weight:500;color:var(--t);padding-bottom:6px;border-bottom:1px solid var(--bd);margin:16px 0 10px;grid-column:1/-1;}
+
+/* AUTOCOMPLETE */
+.acw{position:relative;}
+.acl{position:absolute;top:100%;left:0;right:0;background:#fff;border:1.5px solid var(--t);border-top:none;border-radius:0 0 7px 7px;z-index:300;max-height:190px;overflow-y:auto;box-shadow:var(--shl);display:none;}
+.aci{padding:8px 11px;font-size:13px;cursor:pointer;border-bottom:1px solid var(--bd);transition:background .1s;}
+.aci:last-child{border:none;} .aci:hover{background:var(--tg);}
+.acn{padding:8px 11px;font-size:12px;color:var(--gold);cursor:pointer;font-weight:500;border-top:1px solid var(--bd);display:flex;align-items:center;gap:5px;}
+.acn:hover{background:#fdf8f0;}
+
+/* MODAL */
+.ov{display:none;position:fixed;inset:0;background:rgba(5,20,28,.5);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(3px);}
+.ov.open{display:flex;}
+.mo{background:#fff;border-radius:var(--rl);width:96%;max-width:780px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 24px 56px rgba(0,0,0,.2);animation:mIn .2s ease;}
+.mon{max-width:500px;}
+@keyframes mIn{from{opacity:0;transform:translateY(14px) scale(.97);}to{opacity:1;transform:none;}}
+.mh{padding:18px 22px 14px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.mt{font-family:Cormorant Garamond,serif;font-size:20px;font-weight:500;color:var(--t);}
+.mb{padding:18px 22px;overflow-y:auto;flex:1;}
+.mf{padding:11px 22px 16px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--bd);flex-shrink:0;}
+.xb{width:27px;height:27px;border-radius:50%;border:none;background:var(--cr);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ins);font-size:15px;}
+.xb:hover{background:var(--crd);}
+
+/* FILTER BAR */
+.fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.fb select,.fb input[type=date],.fb input[type=month]{font-size:12px;padding:6px 9px;min-width:120px;width:auto;}
+.sw{position:relative;max-width:250px;}
+.sw input{padding-left:29px;}
+.si{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--ins);pointer-events:none;}
+
+/* RC (Ritiri & Consegne) items */
+.rci{background:#fff;border:1px solid var(--bd);border-radius:var(--r);padding:13px 16px;display:flex;align-items:center;gap:13px;margin-bottom:8px;transition:box-shadow .14s;}
+.rci:hover{box-shadow:var(--shl);}
+.rci.done{opacity:.55;}
+.rdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.rdot.ritiro{background:#9b59b6;} .rdot.consegna{background:#1a6cb8;} .rdot.domicilio{background:#e67e22;}
+.rdt{min-width:100px;}
+.rdt .dd{font-size:13px;font-weight:600;color:var(--t);}
+.rdt .dt{font-size:11px;color:var(--ins);}
+.ri{flex:1;}
+.rname{font-size:13px;font-weight:500;}
+.rsub{font-size:11px;color:var(--ins);margin-top:1px;}
+.ap{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;margin-top:3px;}
+.apsc{background:var(--redbg);color:var(--red);}
+.apog{background:#fce4ec;color:#c62828;}
+.apdo{background:var(--wabg);color:var(--wa);}
+.apfu{background:var(--tg);color:var(--t);}
+
+/* DETAIL */
+.dr{padding:7px 0;border-bottom:1px solid #f0ebe2;display:flex;flex-direction:column;gap:2px;}
+.dr:last-child{border:none;}
+.dk{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ins);}
+.dv{font-size:13px;color:var(--ink);}
+.pv{font-family:Cormorant Garamond,serif;font-size:21px;font-weight:500;}
+.pvr{color:var(--red);} .pvg{color:var(--gr);} .pvt{color:var(--t);}
+.prog{height:5px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:4px;}
+.pf{height:100%;background:var(--t);border-radius:3px;}
+
+/* CALENDARIO */
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cdn{text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ins);padding:6px 0;}
+.cd{background:#fff;border:1px solid var(--bd);border-radius:6px;min-height:82px;padding:5px 6px;cursor:default;}
+.cd.today{border-color:var(--t);box-shadow:0 0 0 2px var(--tg);}
+.cd.other{background:#faf8f5;opacity:.45;}
+.cd.has{cursor:pointer;} .cd.has:hover{box-shadow:var(--sh);}
+.cdn2{font-size:11px;font-weight:500;color:var(--inm);margin-bottom:2px;}
+.ce{font-size:9.5px;padding:2px 4px;border-radius:3px;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;}
+.ce.ritiro{background:#f0e8f5;color:#6a2d8a;} .ce.consegna{background:#e8eef8;color:#1a4a8a;} .ce.domicilio{background:#fff0e0;color:#b07200;}
+
+/* ALERT BOXES */
+.alb{border-radius:var(--r);padding:10px 14px;display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.alr{background:#fce4ec;border:1px solid #e57373;}
+.ala{background:var(--wabg);border:1px solid #ffb74d;}
+
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;z-index:999;background:var(--t);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;display:none;align-items:center;gap:7px;box-shadow:0 8px 22px rgba(2,84,104,.3);}
+.toast.show{display:flex;} .toast.err{background:var(--red);}
+
+/* EMPTY */
+.empty{padding:40px 20px;text-align:center;}
+.empty p{font-family:Cormorant Garamond,serif;font-size:18px;color:var(--t);opacity:.4;margin-top:8px;}
+.empty span{font-size:11.5px;color:var(--ins);display:block;margin-top:3px;}
+
+/* PAGE */
+.page{display:none;animation:pIn .17s ease;}
+.page.on{display:block;}
+@keyframes pIn{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+.av{width:29px;height:29px;border-radius:50%;background:var(--t);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.cc{display:flex;align-items:center;gap:8px;}
+
+@media print{.sb,.topbar,.no-print{display:none!important;}.main{margin-left:0!important;}.content{padding:0!important;}body{background:#fff!important;}}
+#print-area{display:none;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-top">
+    <div class="sb-name">Sartoria Korallo</div>
+    <div class="sb-city">Milano</div>
+    <div class="sb-line"></div>
+  </div>
+  <nav style="flex:1;padding:6px 0;overflow-y:auto;">
+    <div class="ns">Principale</div>
+    <div class="nl on" data-pg="dashboard" onclick="go('dashboard',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard
+    </div>
+    <div class="ns">Clienti</div>
+    <div class="nl" data-pg="clienti" onclick="go('clienti',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Clienti
+    </div>
+    <div class="nl" onclick="openNewCli()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="9" y1="17" x2="15" y2="17"/></svg>Nuovo Cliente
+    </div>
+    <div class="ns">Ordini</div>
+    <div class="nl" data-pg="ordini" onclick="go('ordini',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Tutti gli Ordini
+    </div>
+    <div class="nl" onclick="openModalOrdine()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>Nuovo Ordine
+    </div>
+    <div class="ns">Agenda</div>
+    <div class="nl" data-pg="ritiri" onclick="go('ritiri',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Ritiri &amp; Consegne
+    </div>
+    <div class="nl" data-pg="calendario" onclick="go('calendario',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Calendario
+    </div>
+    <div class="nl" onclick="openNewApp()">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>Nuovo Appuntamento
+    </div>
+    <div class="ns">Su Misura</div>
+    <div class="nl" data-pg="misure" onclick="go('misure',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Su Misura
+    </div>
+    <div class="ns">Documenti</div>
+    <div class="nl" data-pg="ddt" onclick="go('ddt',this)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>DDT
+    </div>
+  </nav>
+  <div class="sb-foot">© 2026 Sartoria Korallo · Milano</div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <h1 class="ptitle" id="pageTitle">Dashboard</h1>
+    <div class="tbr">
+      <button class="btn bo sm no-print" onclick="openNewApp()">+ Appuntamento</button>
+      <button class="btn bp sm no-print" onclick="openModalOrdine()">+ Nuovo Ordine</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div class="page on" id="page-dashboard">
+      <div class="stats">
+        <div class="sc"><div class="sl">Clienti</div><div class="sv2" id="s-cli">0</div><div class="ssub">registrati</div></div>
+        <div class="sc"><div class="sl">Ordini Totali</div><div class="sv2" id="s-ord">0</div></div>
+        <div class="sc sr"><div class="sl">In Lavorazione</div><div class="sv2" id="s-lav">0</div></div>
+        <div class="sc sv"><div class="sl">Consegnati</div><div class="sv2" id="s-con">0</div></div>
+        <div class="sc sg"><div class="sl">Incasso Acconti</div><div class="sv2" id="s-eur" style="font-size:20px;">€0</div></div>
+      </div>
+      <div id="dash-al"></div>
+      <!-- Oggi e Domani -->
+      <div class="card">
+        <div class="ch"><span class="ct">🔴 Ritiri &amp; Consegne — Oggi e Domani</span><button class="btn bo sm no-print" onclick="go('ritiri',null)">Vedi tutti →</button></div>
+        <div class="cb" id="d-ogdom"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:16px;">
+        <div class="card">
+          <div class="ch"><span class="ct">Ultimi Ordini</span><button class="btn bh sm no-print" onclick="go('ordini',null)">Tutti →</button></div>
+          <div class="tw"><table><thead><tr><th>N°</th><th>Cliente</th><th>Articolo</th><th>Consegna</th><th>Stato</th></tr></thead><tbody id="d-ord"></tbody></table></div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="ct">Prossimi 14 giorni</span></div>
+          <div class="cb" id="d-pros"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CLIENTI ══ -->
+    <div class="page" id="page-clienti">
+      <div class="fb">
+        <div class="sw"><svg class="si" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Cerca cliente…" id="q-cli" oninput="renderC()" style="padding-left:28px;"></div>
+        <select id="f-cli-city" onchange="renderC()"><option value="">Tutte le città</option></select>
+        <button class="btn bp sm no-print" onclick="openNewCli()">+ Nuovo Cliente</button>
+        <button class="btn bg sm no-print" onclick="esportaClienti()">⬇ Esporta CSV</button>
+      </div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Cliente</th><th>Telefono</th><th>Email</th><th>Città</th><th>Ordini</th><th>Azioni</th></tr></thead>
+        <tbody id="t-cli"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ══ ORDINI ══ -->
+    <div class="page" id="page-ordini">
+      <div class="fb">
+        <div class="sw"><svg class="si" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Cerca ordine…" id="q-ord" oninput="renderO()" style="padding-left:28px;"></div>
+        <select id="f-ord-stato" onchange="renderO()"><option value="">Tutti gli stati</option><option>In lavorazione</option><option>Pronto</option><option>Consegnato</option><option>Annullato</option></select>
+        <select id="f-ord-mod" onchange="renderO()"><option value="">Tutte le modalità</option><option value="ritiro">Ritiro Sartoria</option><option value="domicilio">Domicilio</option></select>
+        <select id="f-ord-prio" onchange="renderO()"><option value="">Tutte le priorità</option><option value="urgente">Solo Urgenti ⚡</option><option value="normale">Solo Normali</option></select>
+        <input type="month" id="f-ord-mese" onchange="renderO()" title="Filtra per mese di consegna" style="font-size:12px;padding:6px 9px;">
+        <button class="btn bp sm no-print" onclick="openModalOrdine()">+ Nuovo Ordine</button>
+      </div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>N°</th><th>Cliente</th><th>Articolo</th><th>Consegna</th><th>Orario</th><th>Importo</th><th>Saldo</th><th>Stato</th><th>Azioni</th></tr></thead>
+        <tbody id="t-ord"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- ══ RITIRI & CONSEGNE ══ -->
+    <div class="page" id="page-ritiri">
+      <div class="fb">
+        <select id="f-rc-tipo" onchange="renderR()"><option value="">Tutti i tipi</option><option value="ritiro">Ritiro Sartoria</option><option value="consegna">Consegna Sartoria</option><option value="domicilio">Domicilio</option></select>
+        <select id="f-rc-stato" onchange="renderR()"><option value="">Tutti</option><option value="pending">Da completare</option><option value="done">Completati</option></select>
+        <select id="f-rc-per" onchange="renderR()"><option value="">Tutti i periodi</option><option value="oggi">Oggi</option><option value="sett">Questa settimana</option><option value="mese">Questo mese</option></select>
+        <!-- FILTRO DATE DAL → AL -->
+        <div style="display:flex;align-items:center;gap:5px;">
+          <span style="font-size:11px;color:var(--ins);white-space:nowrap;">Dal</span>
+          <input type="date" id="f-rc-da" onchange="renderR()" style="font-size:12px;padding:6px 9px;min-width:125px;">
+          <span style="font-size:11px;color:var(--ins);white-space:nowrap;">Al</span>
+          <input type="date" id="f-rc-al" onchange="renderR()" style="font-size:12px;padding:6px 9px;min-width:125px;">
+        </div>
+        <button class="btn bh sm no-print" onclick="resetFiltriRC()">✕ Reset</button>
+        <button class="btn bp sm no-print" onclick="openNewApp()">+ Appuntamento</button>
+      </div>
+      <div id="rc-list"></div>
+    </div>
+
+    <!-- ══ CALENDARIO ══ -->
+    <div class="page" id="page-calendario">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:16px;">
+        <button class="btn bh sm" onclick="calPrev()">‹</button>
+        <span style="font-family:Cormorant Garamond,serif;font-size:20px;font-weight:500;color:var(--t);min-width:185px;text-align:center;" id="cal-title"></span>
+        <button class="btn bh sm" onclick="calNext()">›</button>
+        <div style="flex:1;"></div>
+        <button class="btn bp sm no-print" onclick="openNewApp()">+ Appuntamento</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 290px;gap:16px;align-items:start;">
+        <div class="card" style="overflow:visible;"><div class="cb" style="padding:10px;"><div class="cg" id="cal-grid"></div></div></div>
+        <div>
+          <div class="card"><div class="ch"><span class="ct" id="cal-day-t">Agenda</span></div><div class="cb" id="cal-ag"></div></div>
+          <div class="card"><div class="ch"><span class="ct">Legenda</span></div>
+            <div class="cb" style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;">
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#f0e8f5;border:1px solid #9b59b6;display:inline-block;"></span>Ritiro in Sartoria</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#e8eef8;border:1px solid #1a4a8a;display:inline-block;"></span>Consegna Sartoria</div>
+              <div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:3px;background:#fff0e0;border:1px solid #e67e22;display:inline-block;"></span>Consegna Domicilio</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DDT ══ -->
+    <div class="page" id="page-ddt">
+      <!-- TABS -->
+      <div style="display:flex;gap:0;margin-bottom:16px;border-bottom:2px solid var(--bd);">
+        <div id="ddt-tab-ord" onclick="ddtTab('ord')" style="padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid var(--t);margin-bottom:-2px;color:var(--t);">📋 Da Ordini</div>
+        <div id="ddt-tab-sal" onclick="ddtTab('sal')" style="padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--ins);">🗂 DDT Salvati</div>
+      </div>
+
+      <!-- TAB ORDINI -->
+      <div id="ddt-panel-ord">
+        <div class="fb">
+          <div class="sw"><svg class="si" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Cerca ordine o cliente…" id="q-ddt" oninput="renderDDT()" style="padding-left:28px;"></div>
+          <select id="f-ddt-stato" onchange="renderDDT()"><option value="">Tutti gli stati</option><option>In lavorazione</option><option>Pronto</option><option>Consegnato</option><option>Annullato</option></select>
+          <button class="btn bp sm no-print" onclick="openNuovoDDT()">+ Nuovo DDT</button>
+        </div>
+        <div class="card"><div class="tw"><table>
+          <thead><tr><th>N° Ordine</th><th>Cliente</th><th>Articolo</th><th>Data Consegna</th><th>Importo</th><th>Stato</th><th>DDT</th></tr></thead>
+          <tbody id="t-ddt"></tbody>
+        </table></div></div>
+      </div>
+
+      <!-- TAB DDT SALVATI -->
+      <div id="ddt-panel-sal" style="display:none;">
+        <div class="fb">
+          <div class="sw"><svg class="si" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Cerca DDT…" id="q-ddt-sal" oninput="renderDDTSalvati()" style="padding-left:28px;"></div>
+          <button class="btn bp sm no-print" onclick="openNuovoDDT()">+ Nuovo DDT</button>
+        </div>
+        <div class="card"><div class="tw"><table>
+          <thead><tr><th>N° DDT</th><th>Data</th><th>Destinatario</th><th>Articolo</th><th>Consegna</th><th>Importo</th><th>Saldo</th><th>Azioni</th></tr></thead>
+          <tbody id="t-ddt-sal"></tbody>
+        </table></div></div>
+      </div>
+    </div>
+
+    <!-- ══ SU MISURA ══ -->
+    <div class="page" id="page-misure">
+      <div style="display:flex;gap:0;margin-bottom:16px;border-bottom:2px solid var(--bd);">
+        <div id="mis-tab-sch" onclick="misTab('sch')" style="padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid var(--t);margin-bottom:-2px;color:var(--t);">📐 Schede Clienti</div>
+        <div id="mis-tab-mod" onclick="misTab('mod')" style="padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;color:var(--ins);">📋 Modelli &amp; Taglie</div>
+      </div>
+      <div id="mis-panel-sch">
+        <div class="fb">
+          <div class="sw"><svg class="si" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Cerca cliente…" id="q-mis" oninput="renderMisure()" style="padding-left:28px;"></div>
+          <button class="btn bp sm no-print" onclick="openNuovaMisura()">+ Nuova Scheda</button>
+        </div>
+        <div id="mis-cards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;margin-top:4px;"></div>
+      </div>
+      <div id="mis-panel-mod" style="display:none;">
+        <div class="fb">
+          <div class="sw"><svg class="si" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Cerca modello…" id="q-mod" oninput="renderModelli()" style="padding-left:28px;"></div>
+          <button class="btn bp sm no-print" onclick="openNuovoModello()">+ Nuovo Modello</button>
+        </div>
+        <div id="mis-modelli-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-top:4px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══ MODAL SCHEDA MISURE ═══ -->
+<div class="ov" id="mMisura">
+  <div class="mo">
+    <div class="mh"><span class="mt" id="mMisura-t">Nuova Scheda Misure</span><button class="xb" onclick="closeM('mMisura')">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="mis-id">
+      <div class="sh2">Cliente</div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-bottom:10px;">
+        <div class="fg" style="margin:0;">
+          <label>Cerca in anagrafica</label>
+          <div class="acw">
+            <input id="mis-cli-inp" placeholder="Inizia a scrivere il nome…" autocomplete="off" oninput="acMis(this.value)" onfocus="acMis(this.value)">
+            <div class="acl" id="mis-cli-list"></div>
+          </div>
+          <input type="hidden" id="mis-cli-id">
+          <div id="mis-cli-tag" style="margin-top:5px;"></div>
+        </div>
+        <button class="btn bg sm" onclick="openNuovoClienteMis()" style="height:38px;">+ Nuovo Cliente</button>
+      </div>
+      <div class="sh2">Lavoro &amp; Pagamento</div>
+      <div class="fr c3" style="gap:13px;">
+        <div class="fg"><label>Data Rilevazione</label><input type="date" id="mis-data"></div>
+        <div class="fg"><label>Descrizione Lavoro</label><input id="mis-lavoro" placeholder="es. Abito completo, modifica…"></div>
+        <div class="fg"><label>Stato Pagamento</label>
+          <select id="mis-pag"><option value="">— Stato —</option><option>Da pagare</option><option>Anticipo versato</option><option>Pagato</option></select>
+        </div>
+        <div class="fg"><label>Totale Lavoro (€)</label><input type="number" id="mis-tot" placeholder="0.00" step="0.01" oninput="calcMisSaldo()"></div>
+        <div class="fg"><label>Anticipo Ricevuto (€)</label><input type="number" id="mis-ant" placeholder="0.00" step="0.01" oninput="calcMisSaldo()"></div>
+        <div class="fg"><label>Saldo Dovuto (€)</label><input type="number" id="mis-sal" readonly style="background:var(--cr);font-weight:600;color:var(--t);"></div>
+      </div>
+      <div class="fg" style="margin-top:10px;"><label>Note</label><input id="mis-note" placeholder="Annotazioni, variazioni, preferenze…"></div>
+      <div class="sh2">Misure Corporee (cm)</div>
+      <div class="fr c4" style="gap:9px;">
+        <div class="fg"><label>Collo</label><input type="number" id="ms-col" placeholder="cm"></div>
+        <div class="fg"><label>Spalle</label><input type="number" id="ms-spa" placeholder="cm"></div>
+        <div class="fg"><label>Petto</label><input type="number" id="ms-pet" placeholder="cm"></div>
+        <div class="fg"><label>Vita</label><input type="number" id="ms-vit" placeholder="cm"></div>
+        <div class="fg"><label>Fianchi</label><input type="number" id="ms-fia" placeholder="cm"></div>
+        <div class="fg"><label>Manica</label><input type="number" id="ms-man" placeholder="cm"></div>
+        <div class="fg"><label>Polso</label><input type="number" id="ms-pol" placeholder="cm"></div>
+        <div class="fg"><label>Dorso</label><input type="number" id="ms-dor" placeholder="cm"></div>
+        <div class="fg"><label>L. Giacca</label><input type="number" id="ms-lgj" placeholder="cm"></div>
+        <div class="fg"><label>Girovita</label><input type="number" id="ms-gir" placeholder="cm"></div>
+        <div class="fg"><label>L. Pantalone</label><input type="number" id="ms-lpn" placeholder="cm"></div>
+        <div class="fg"><label>Cavallo</label><input type="number" id="ms-cav" placeholder="cm"></div>
+        <div class="fg"><label>Coscia</label><input type="number" id="ms-cos" placeholder="cm"></div>
+        <div class="fg"><label>Ginocchio</label><input type="number" id="ms-gin" placeholder="cm"></div>
+        <div class="fg"><label>Fondo Pant.</label><input type="number" id="ms-fon" placeholder="cm"></div>
+        <div class="fg"><label>Taglia</label><input id="ms-tag" placeholder="50 / M"></div>
+      </div>
+      <div class="sh2">PDF Foglio Misure</div>
+      <div id="mis-pdf-attuale" style="display:none;margin-bottom:8px;padding:10px 13px;background:var(--cr);border-radius:7px;align-items:center;gap:10px;">
+        <span>📄</span>
+        <a id="mis-pdf-link" href="#" target="_blank" style="font-size:13px;color:var(--t);font-weight:500;flex:1;text-decoration:none;"></a>
+        <button class="btn bd xs" onclick="rimuoviPdfMis()">× Rimuovi</button>
+      </div>
+      <div style="border:2px dashed var(--bd);border-radius:9px;padding:18px;text-align:center;cursor:pointer;background:var(--cr);" onclick="document.getElementById('mis-pdf-input').click()">
+        <svg width="24" height="24" fill="none" stroke="var(--ins)" stroke-width="1.5" viewBox="0 0 24 24" style="margin:0 auto 6px;display:block;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+        <div style="font-size:12.5px;color:var(--ins);">Clicca per caricare PDF o immagine</div>
+        <div id="mis-pdf-nome" style="font-size:12px;color:var(--t);font-weight:500;margin-top:5px;"></div>
+      </div>
+      <input type="file" id="mis-pdf-input" accept=".pdf,image/*" style="display:none;" onchange="onMisPdfSelect(this)">
+    </div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mMisura')">Annulla</button>
+      <button class="btn bp" onclick="salvaMisura()">✓ Salva Scheda</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL STORICO MISURE CLIENTE ═══ -->
+<div class="ov" id="mMisDetail">
+  <div class="mo">
+    <div class="mh">
+      <span class="mt" id="mMisDetail-t">Schede Misure</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn bp sm no-print" id="mMisDetail-btn">+ Nuova Rilevazione</button>
+        <button class="xb" onclick="closeM('mMisDetail')">×</button>
+      </div>
+    </div>
+    <div class="mb" id="mMisDetail-body"></div>
+    <div class="mf"><button class="btn bh" onclick="closeM('mMisDetail')">Chiudi</button></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL MODELLO TAGLIE ═══ -->
+<div class="ov" id="mModello">
+  <div class="mo">
+    <div class="mh"><span class="mt" id="mModello-t">Nuovo Modello</span><button class="xb" onclick="closeM('mModello')">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="mod-id">
+      <div class="fr c2" style="gap:13px;">
+        <div class="fg"><label>Nome Modello *</label><input id="mod-nome" placeholder="es. Abito Uomo Classic"></div>
+        <div class="fg"><label>Tipo Capo</label>
+          <select id="mod-tipo"><option value="">— Seleziona —</option><option>Abito uomo completo</option><option>Giacca uomo</option><option>Pantalone uomo</option><option>Abito donna</option><option>Giacca donna</option><option>Cappotto</option><option>Camicia</option><option>Gonna</option><option>Altro</option></select>
+        </div>
+        <div class="fg sall"><label>Descrizione</label><input id="mod-desc" placeholder="Note sul modello…"></div>
+      </div>
+      <div class="sh2">Misure di Riferimento (cm)</div>
+      <div class="fr c4" style="gap:9px;">
+        <div class="fg"><label>Collo</label><input type="number" id="md-col" placeholder="cm"></div>
+        <div class="fg"><label>Spalle</label><input type="number" id="md-spa" placeholder="cm"></div>
+        <div class="fg"><label>Petto</label><input type="number" id="md-pet" placeholder="cm"></div>
+        <div class="fg"><label>Vita</label><input type="number" id="md-vit" placeholder="cm"></div>
+        <div class="fg"><label>Fianchi</label><input type="number" id="md-fia" placeholder="cm"></div>
+        <div class="fg"><label>Manica</label><input type="number" id="md-man" placeholder="cm"></div>
+        <div class="fg"><label>Polso</label><input type="number" id="md-pol" placeholder="cm"></div>
+        <div class="fg"><label>Dorso</label><input type="number" id="md-dor" placeholder="cm"></div>
+        <div class="fg"><label>L. Giacca</label><input type="number" id="md-lgj" placeholder="cm"></div>
+        <div class="fg"><label>Girovita</label><input type="number" id="md-gir" placeholder="cm"></div>
+        <div class="fg"><label>L. Pantalone</label><input type="number" id="md-lpn" placeholder="cm"></div>
+        <div class="fg"><label>Cavallo</label><input type="number" id="md-cav" placeholder="cm"></div>
+        <div class="fg"><label>Coscia</label><input type="number" id="md-cos" placeholder="cm"></div>
+        <div class="fg"><label>Fondo Pant.</label><input type="number" id="md-fon" placeholder="cm"></div>
+        <div class="fg"><label>Taglia</label><input id="md-tag" placeholder="50 / M"></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mModello')">Annulla</button>
+      <button class="btn bp" onclick="salvaModello()">✓ Salva Modello</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL NUOVO DDT (form) ═══ -->
+<div class="ov" id="mNuovoDDT">
+  <div class="mo">
+    <div class="mh"><span class="mt">Nuovo DDT</span><button class="xb" onclick="closeM('mNuovoDDT')">×</button></div>
+    <div class="mb">
+      <!-- NUMERO DDT + DATA -->
+      <div class="fr c2" style="gap:13px;margin-bottom:13px;">
+        <div class="fg"><label>N° DDT (modificabile)</label><input id="ddt-num-field" placeholder="DDT-0001" style="font-weight:600;font-size:15px;color:var(--t);"></div>
+        <div class="fg"><label>Data DDT</label><input type="date" id="ddt-data"></div>
+      </div>
+      <div class="fr c2" style="gap:13px;">
+        <!-- CLIENTE -->
+        <div class="fg sall">
+          <label>Cliente * — cerca in anagrafica</label>
+          <div class="acw">
+            <input id="ddt-cli-inp" placeholder="Inizia a scrivere il nome…" autocomplete="off"
+              oninput="acDDT(this.value)" onfocus="acDDT(this.value)">
+            <div class="acl" id="ddt-cli-list"></div>
+          </div>
+          <input type="hidden" id="ddt-cli-id">
+          <div id="ddt-cli-tag" style="margin-top:4px;"></div>
+        </div>
+        <!-- DATI DESTINATARIO (editabili) -->
+        <div class="fg"><label>Ragione Sociale / Nome</label><input id="ddt-dest-nome" placeholder="Nome cliente"></div>
+        <div class="fg"><label>Indirizzo Destinatario</label><input id="ddt-dest-ind" placeholder="Via, N°"></div>
+        <div class="fg"><label>Città Destinatario</label><input id="ddt-dest-cit" placeholder="Milano"></div>
+        <div class="fg"><label>CF / P.IVA Destinatario</label><input id="ddt-dest-cf" placeholder="CF o P.IVA"></div>
+        <div class="fg"><label>Telefono</label><input id="ddt-dest-tel" placeholder="+39 333…"></div>
+      </div>
+      <div class="sh2">Dettagli Articolo</div>
+      <div class="fr c3" style="gap:13px;">
+        <div class="fg"><label>Descrizione Articolo *</label><input id="ddt-articolo" placeholder="es. Abito uomo completo"></div>
+        <div class="fg"><label>Tessuto / Materiale</label><input id="ddt-tessuto" placeholder="es. Lana cashmere"></div>
+        <div class="fg"><label>Colore</label><input id="ddt-colore" placeholder="es. Blu notte"></div>
+        <div class="fg"><label>Descrizione aggiuntiva</label><input id="ddt-desc" placeholder="es. Doppiopetto, monopetto…"></div>
+        <div class="fg"><label>Fodero</label><input id="ddt-fodero" placeholder="es. Seta bordeaux"></div>
+        <div class="fg"><label>Quantità</label><input type="number" id="ddt-qty" value="1" min="1"></div>
+      </div>
+      <div class="sh2">Date &amp; Pagamento</div>
+      <div class="fr c3" style="gap:13px;">
+        <div class="fg"><label>Data Consegna</label><input type="date" id="ddt-cons"></div>
+        <div class="fg"><label>Orario Consegna</label><input type="time" id="ddt-ora" value="10:00"></div>
+        <div class="fg"><label>Modalità</label>
+          <select id="ddt-mod"><option value="ritiro">Ritiro in Sartoria</option><option value="domicilio">Consegna a Domicilio</option></select>
+        </div>
+        <div class="fg"><label>Causale</label><input id="ddt-causale" value="Vendita / Consegna Capo"></div>
+        <div class="fg"><label>Ordine Collegato</label><input id="ddt-ordnum" placeholder="es. KOR-0001 (opzionale)"></div>
+        <div class="fg"><label>Importo Totale (€)</label><input type="number" id="ddt-imp" placeholder="0.00" step="0.01" oninput="calcDDTSaldo()"></div>
+        <div class="fg"><label>Acconto Ricevuto (€)</label><input type="number" id="ddt-acc" placeholder="0.00" step="0.01" oninput="calcDDTSaldo()"></div>
+        <div class="fg"><label>Saldo Dovuto (€)</label><input type="number" id="ddt-sal" readonly style="background:var(--cr);font-weight:600;color:var(--t);"></div>
+      </div>
+      <div class="sh2">Note</div>
+      <textarea id="ddt-note" placeholder="Note aggiuntive, istruzioni speciali…"></textarea>
+    </div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mNuovoDDT')">Annulla</button>
+      <button class="btn bp" onclick="generaDDTManuale()">📄 Genera DDT</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL DDT PREVIEW ═══ -->
+<div class="ov" id="mDDT">
+  <div class="mo">
+    <div class="mh">
+      <span class="mt" id="ddt-title">DDT</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn bp sm no-print" onclick="stampaDDT()">🖨 Stampa / Salva PDF</button>
+        <button class="xb" onclick="closeM('mDDT')">×</button>
+      </div>
+    </div>
+    <div class="mb" id="ddt-body" style="padding:0;"></div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mDDT')">Chiudi</button>
+      <button class="btn bp" onclick="stampaDDT()">🖨 Stampa / Salva PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL CLIENTE ═══ -->
+<div class="ov" id="mCli">
+  <div class="mo">
+    <div class="mh"><span class="mt" id="mCli-t">Nuovo Cliente</span><button class="xb" onclick="closeM('mCli')">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="c-id">
+      <div class="fr c2">
+        <div class="fg"><label>Nome *</label><input id="c-nome" placeholder="Nome"></div>
+        <div class="fg"><label>Cognome *</label><input id="c-cogn" placeholder="Cognome"></div>
+        <div class="fg"><label>Telefono</label><input id="c-tel" placeholder="+39 333…"></div>
+        <div class="fg"><label>Email</label><input id="c-email" type="email" placeholder="email@…"></div>
+        <div class="fg"><label>Indirizzo</label><input id="c-ind" placeholder="Via, N°"></div>
+        <div class="fg"><label>Città</label><input id="c-cit" placeholder="Milano"></div>
+        <div class="fg"><label>Codice Fiscale</label><input id="c-cf"></div>
+        <div class="fg"><label>Data Nascita</label><input id="c-nasc" type="date"></div>
+      </div>
+      <div class="sh2">Misure Corporee</div>
+      <div class="fr c4" style="gap:9px;">
+        <div class="fg"><label>Collo</label><input type="number" id="m-col" placeholder="cm"></div>
+        <div class="fg"><label>Spalle</label><input type="number" id="m-spa" placeholder="cm"></div>
+        <div class="fg"><label>Petto</label><input type="number" id="m-pet" placeholder="cm"></div>
+        <div class="fg"><label>Vita</label><input type="number" id="m-vit" placeholder="cm"></div>
+        <div class="fg"><label>Fianchi</label><input type="number" id="m-fia" placeholder="cm"></div>
+        <div class="fg"><label>Manica</label><input type="number" id="m-man" placeholder="cm"></div>
+        <div class="fg"><label>Polso</label><input type="number" id="m-pol" placeholder="cm"></div>
+        <div class="fg"><label>Dorso</label><input type="number" id="m-dor" placeholder="cm"></div>
+        <div class="fg"><label>L. Giacca</label><input type="number" id="m-lgj" placeholder="cm"></div>
+        <div class="fg"><label>Girovita</label><input type="number" id="m-gir" placeholder="cm"></div>
+        <div class="fg"><label>L. Pantalone</label><input type="number" id="m-lpn" placeholder="cm"></div>
+        <div class="fg"><label>Cavallo</label><input type="number" id="m-cav" placeholder="cm"></div>
+        <div class="fg"><label>Coscia</label><input type="number" id="m-cos" placeholder="cm"></div>
+        <div class="fg"><label>Ginocchio</label><input type="number" id="m-gin" placeholder="cm"></div>
+        <div class="fg"><label>Fondo Pant.</label><input type="number" id="m-fon" placeholder="cm"></div>
+        <div class="fg"><label>Taglia</label><input id="m-tag" placeholder="50 / M"></div>
+      </div>
+      <div class="sh2">Note</div>
+      <textarea id="c-note" placeholder="Preferenze tessuti, note personali…"></textarea>
+    </div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mCli')">Annulla</button>
+      <button class="btn bp" onclick="salvaCli()">✓ Salva Cliente</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL ORDINE ═══ -->
+<div class="ov" id="mOrd">
+  <div class="mo">
+    <div class="mh"><span class="mt" id="mOrd-t">Nuovo Ordine</span><button class="xb" onclick="closeM('mOrd')">×</button></div>
+    <div class="mb">
+      <input type="hidden" id="o-id">
+      <!-- CLIENTE AUTOCOMPLETE -->
+      <div class="fr" style="margin-bottom:13px;">
+        <div class="fg sall">
+          <label>Cliente * — cerca in anagrafica o scrivi nome nuovo</label>
+          <div class="acw">
+            <input id="o-cli-inp" placeholder="Inizia a scrivere il nome del cliente…" autocomplete="off"
+              oninput="acOrd(this.value)" onfocus="acOrd(this.value)">
+            <div class="acl" id="o-cli-list"></div>
+          </div>
+          <input type="hidden" id="o-cli-id">
+          <div id="o-cli-tag" style="margin-top:4px;"></div>
+        </div>
+      </div>
+      <div class="fr c2">
+        <div class="fg"><label>Tipo Articolo *</label>
+          <select id="o-tipo"><option value="">— Seleziona —</option><option>Abito uomo completo</option><option>Abito donna</option><option>Giacca uomo</option><option>Giacca donna</option><option>Pantalone uomo</option><option>Pantalone donna</option><option>Camicia</option><option>Cappotto</option><option>Gilet</option><option>Gonna</option><option>Abito da sposa</option><option>Modifica/Riparazione</option><option>Altro</option></select>
+        </div>
+        <div class="fg"><label>Descrizione</label><input id="o-desc" placeholder="es. Abito blu doppiopetto"></div>
+        <div class="fg"><label>Tessuto</label><input id="o-tes" placeholder="es. Lana cashmere"></div>
+        <div class="fg"><label>Colore</label><input id="o-col" placeholder="es. Blu notte"></div>
+        <div class="fg"><label>Fodero</label><input id="o-fod" placeholder="es. Seta bordeaux"></div>
+        <div class="fg"><label>Bottoni</label><input id="o-bot" placeholder="es. Corno naturale"></div>
+      </div>
+      <div class="sh2">Date &amp; Consegna</div>
+      <div class="fr c3">
+        <div class="fg"><label>Data Ordine</label><input type="date" id="o-data"></div>
+        <div class="fg"><label>Data Consegna *</label><input type="date" id="o-cons"></div>
+        <div class="fg"><label>⏰ Orario Consegna</label><input type="time" id="o-ora" value="10:00"></div>
+        <div class="fg"><label>Modalità</label>
+          <select id="o-mod" onchange="togInd()"><option value="ritiro">Ritiro in Sartoria</option><option value="domicilio">Consegna a Domicilio</option></select>
+        </div>
+        <div class="fg s2" id="o-ind-w" style="display:none;"><label>Indirizzo Consegna</label><input id="o-ind" placeholder="Via, N°, Città"></div>
+      </div>
+      <div class="sh2">Pagamento</div>
+      <div class="fr c3">
+        <div class="fg"><label>Importo Totale (€)</label><input type="number" id="o-imp" placeholder="0.00" step="0.01" oninput="calcS()"></div>
+        <div class="fg"><label>Acconto Ricevuto (€)</label><input type="number" id="o-acc" placeholder="0.00" step="0.01" oninput="calcS()"></div>
+        <div class="fg"><label>Saldo Dovuto (€)</label><input type="number" id="o-sal" readonly style="background:var(--cr);font-weight:600;color:var(--t);"></div>
+      </div>
+      <div class="sh2">Stato &amp; Note</div>
+      <div class="fr c2">
+        <div class="fg"><label>Stato Ordine</label><select id="o-stato"><option>In lavorazione</option><option>Pronto</option><option>Consegnato</option><option>Annullato</option></select></div>
+        <div class="fg"><label>Priorità</label><select id="o-prio"><option value="normale">Normale</option><option value="urgente">⚡ Urgente</option></select></div>
+        <div class="fg s2"><label>Note / Istruzioni Sarto</label><textarea id="o-note" placeholder="Dettagli lavorazione, modifiche richieste…"></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mOrd')">Annulla</button>
+      <button class="btn bp" onclick="salvaOrd()">✓ Salva Ordine</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL DETTAGLIO ORDINE ═══ -->
+<div class="ov" id="mDet">
+  <div class="mo">
+    <div class="mh">
+      <span class="mt" id="det-t">Ordine</span>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="btn bg sm no-print" onclick="stampa()">🖨 Stampa</button>
+        <button class="xb" onclick="closeM('mDet')">×</button>
+      </div>
+    </div>
+    <div class="mb" id="det-body"></div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mDet')">Chiudi</button>
+      <button class="btn bo" id="det-edit">✏ Modifica</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL DETTAGLIO CLIENTE ═══ -->
+<div class="ov" id="mDetCli">
+  <div class="mo">
+    <div class="mh"><span class="mt" id="dc-t">Cliente</span><div style="display:flex;gap:6px;"><button class="btn bo sm" id="dc-edit">Modifica</button><button class="xb" onclick="closeM('mDetCli')">×</button></div></div>
+    <div class="mb" id="dc-body"></div>
+    <div class="mf"><button class="btn bh" onclick="closeM('mDetCli')">Chiudi</button></div>
+  </div>
+</div>
+
+<!-- ═══ MODAL APPUNTAMENTO ═══ -->
+<div class="ov" id="mApp">
+  <div class="mo mon">
+    <div class="mh"><span class="mt">Nuovo Appuntamento</span><button class="xb" onclick="closeM('mApp')">×</button></div>
+    <div class="mb">
+      <div class="fr c2" style="gap:11px;">
+        <div class="fg s2">
+          <label>Cliente</label>
+          <div class="acw">
+            <input id="a-cli-inp" placeholder="Cerca cliente…" autocomplete="off" oninput="acApp(this.value)" onfocus="acApp(this.value)">
+            <div class="acl" id="a-cli-list"></div>
+          </div>
+          <input type="hidden" id="a-cli-id">
+        </div>
+        <div class="fg s2"><label>Ordine Collegato</label><select id="a-ord"><option value="">— Nessuno —</option></select></div>
+        <div class="fg"><label>Tipo *</label>
+          <select id="a-tipo"><option value="ritiro">Ritiro in Sartoria</option><option value="consegna">Consegna Sartoria</option><option value="domicilio">Consegna Domicilio</option></select>
+        </div>
+        <div class="fg"><label>Data *</label><input type="date" id="a-data"></div>
+        <div class="fg"><label>⏰ Orario</label><input type="time" id="a-ora" value="10:00"></div>
+        <div class="fg"><label>Durata (min)</label><input type="number" id="a-dur" value="30"></div>
+        <div class="fg s2"><label>Note / Indirizzo</label><textarea id="a-note" style="min-height:60px;" placeholder="Indirizzo domicilio, istruzioni…"></textarea></div>
+      </div>
+    </div>
+    <div class="mf">
+      <button class="btn bh" onclick="closeM('mApp')">Annulla</button>
+      <button class="btn bp" onclick="salvaApp()">✓ Salva</button>
+    </div>
+  </div>
+</div>
+
+<div id="print-area" style="display:none;"></div>
+<div class="toast" id="toast"><span id="toast-msg"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ═══════════════════════════════════════════
+// SUPABASE CONFIG
+// ═══════════════════════════════════════════
+const SB_URL = 'https://lcpsvyyfxhonlmhrjacm.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxjcHN2eXlmeGhvbmxtaHJqYWNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1ODA2MzMsImV4cCI6MjA4ODE1NjYzM30.r8GwZclb04TDdkF_bUiwkdHC3fI6xcFvQjta8dWq9Fw';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+// ═══════════════════════════════════════════
+// CACHE LOCALE (per render veloce)
+// ═══════════════════════════════════════════
+const CACHE = { C: [], O: [], A: [], D: [], MS: [], MOD: [] };
+
+// ═══════════════════════════════════════════
+// DB FUNCTIONS (async Supabase)
+// ═══════════════════════════════════════════
+
+// CLIENTI
+async function dbGetClienti(){ const {data,error}=await sb.from('clienti').select('*').order('cr',{ascending:false}); if(error){console.error(error);return CACHE.C;} CACHE.C=data||[]; return CACHE.C; }
+async function dbSaveCli(c){ const row=cliToRow(c); const {error}=await sb.from('clienti').upsert(row,{onConflict:'id'}); if(error){toast('Errore salvataggio cliente',true);console.error(error);return false;} return true; }
+async function dbDelCli(id){ const {error}=await sb.from('clienti').delete().eq('id',id); if(error){toast('Errore eliminazione',true);return false;} return true; }
+
+// ORDINI
+async function dbGetOrdini(){ const {data,error}=await sb.from('ordini').select('*').order('cr',{ascending:false}); if(error){console.error(error);return CACHE.O;} CACHE.O=data||[]; return CACHE.O; }
+async function dbSaveOrd(o){ const row=ordToRow(o); const {error}=await sb.from('ordini').upsert(row,{onConflict:'id'}); if(error){toast('Errore salvataggio ordine',true);console.error(error);return false;} return true; }
+async function dbDelOrd(id){ const {error}=await sb.from('ordini').delete().eq('id',id); if(error){toast('Errore eliminazione',true);return false;} return true; }
+
+// APPUNTAMENTI
+async function dbGetApp(){ const {data,error}=await sb.from('appuntamenti').select('*').order('data',{ascending:true}); if(error){console.error(error);return CACHE.A;} CACHE.A=data||[]; return CACHE.A; }
+async function dbSaveApp(a){ const row=appToRow(a); const {error}=await sb.from('appuntamenti').upsert(row,{onConflict:'id'}); if(error){toast('Errore salvataggio appuntamento',true);console.error(error);return false;} return true; }
+async function dbDelApp(id){ const {error}=await sb.from('appuntamenti').delete().eq('id',id); if(error){toast('Errore eliminazione',true);return false;} return true; }
+
+// DDT
+async function dbGetDDT(){ const {data,error}=await sb.from('ddt').select('*').order('cr',{ascending:false}); if(error){console.error(error);return CACHE.D;} CACHE.D=data||[]; return CACHE.D; }
+async function dbSaveDDT(d){ const {error}=await sb.from('ddt').upsert(d,{onConflict:'id'}); if(error){toast('Errore salvataggio DDT',true);console.error(error);return false;} return true; }
+async function dbDelDDT(id){ const {error}=await sb.from('ddt').delete().eq('id',id); if(error){toast('Errore eliminazione DDT',true);return false;} return true; }
+function getDDT(){ return CACHE.D||[]; }
+
+// MISURE STORICO
+async function dbGetMisure(){ const {data,error}=await sb.from('misure_storico').select('*').order('cr',{ascending:false}); if(error){console.error(error);return CACHE.MS;} CACHE.MS=data||[]; return CACHE.MS; }
+async function dbSaveMisura(m){ const {error}=await sb.from('misure_storico').upsert(m,{onConflict:'id'}); if(error){toast('Errore salvataggio',true);return false;} return true; }
+async function dbDelMisura(id){ const {error}=await sb.from('misure_storico').delete().eq('id',id); if(error){toast('Errore eliminazione',true);return false;} return true; }
+function getMisure(){ return CACHE.MS||[]; }
+
+// MODELLI (localStorage - non servono su cloud)
+function getModelli(){ try{ return JSON.parse(localStorage.getItem('sk_modelli')||'[]'); }catch(e){ return []; } }
+function saveModelli(m){ localStorage.setItem('sk_modelli',JSON.stringify(m)); }
+
+// NUMERO ORDINE — usa max da supabase
+async function nxtN(){
+  const {data}=await sb.from('ordini').select('num');
+  if(data&&data.length){
+    const nums=data.map(r=>parseInt((r.num||'KOR-0000').replace('KOR-',''))||0);
+    const max=Math.max(...nums);
+    return 'KOR-'+String(max+1).padStart(4,'0');
+  }
+  return 'KOR-0001';
+}
+
+// ═══════════════════════════════════════════
+// MAPPING: oggetti JS ↔ righe Supabase
+// ═══════════════════════════════════════════
+function cliToRow(c){ return { id:c.id, nome:c.nome, cogn:c.cogn, tel:c.tel||null, email:c.email||null, ind:c.ind||null, cit:c.cit||null, cf:c.cf||null, nasc:c.nasc||null, note:c.note||null, mis:c.mis||{}, cr:c.cr }; }
+function rowToCli(r){ return { id:r.id, nome:r.nome||'', cogn:r.cogn||'', tel:r.tel||'', email:r.email||'', ind:r.ind||'', cit:r.cit||'', cf:r.cf||'', nasc:r.nasc||'', note:r.note||'', mis:r.mis||{}, cr:r.cr||'' }; }
+function ordToRow(o){ return { id:o.id, num:o.num, cli_id:o.cliId||null, cli_nome:o.cliNome||null, tipo:o.tipo||null, descr:o.desc||null, tes:o.tes||null, col:o.col||null, fod:o.fod||null, bot:o.bot||null, data_ord:o.dataOrd||null, cons:o.cons||null, ora:o.ora||null, mod:o.mod||null, ind:o.ind||null, imp:o.imp||0, acc:o.acc||0, sal:o.sal||0, stato:o.stato||'In lavorazione', prio:o.prio||'normale', note:o.note||null, cr:o.cr }; }
+function rowToOrd(r){ return { id:r.id, num:r.num||'', cliId:r.cli_id||null, cliNome:r.cli_nome||'—', tipo:r.tipo||'', desc:r.descr||'', tes:r.tes||'', col:r.col||'', fod:r.fod||'', bot:r.bot||'', dataOrd:r.data_ord||'', cons:r.cons||'', ora:r.ora||'', mod:r.mod||'ritiro', ind:r.ind||'', imp:parseFloat(r.imp)||0, acc:parseFloat(r.acc)||0, sal:parseFloat(r.sal)||0, stato:r.stato||'In lavorazione', prio:r.prio||'normale', note:r.note||'', cr:r.cr||'' }; }
+function appToRow(a){ return { id:a.id, tipo:a.tipo||null, data:a.data||null, ora:a.ora||null, dur:String(a.dur||30), cli_id:a.cliId||null, cli_nome:a.cliNome||null, ord_id:a.ordId||null, ord_num:a.ordNum||null, note:a.note||null, done:a.done||false, auto:a.auto||false }; }
+function rowToApp(r){ return { id:r.id, tipo:r.tipo||'ritiro', data:r.data||'', ora:r.ora||'', dur:r.dur||30, cliId:r.cli_id||null, cliNome:r.cli_nome||'', ordId:r.ord_id||null, ordNum:r.ord_num||'', note:r.note||'', done:r.done||false, auto:r.auto||false }; }
+
+// ── compatibilità: CACHE.C/O/A sono sempre array di oggetti JS ──
+function getCli(){ return CACHE.C.map(rowToCli); }
+function getOrd(){ return CACHE.O.map(rowToOrd); }
+function getApp(){ return CACHE.A.map(rowToApp); }
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+const PN = {dashboard:'Dashboard', clienti:'Clienti', ordini:'Ordini', ritiri:'Ritiri & Consegne', calendario:'Calendario', ddt:'DDT - Documenti di Trasporto', misure:'Su Misura'};
+function go(pg, el){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('on'));
+  document.getElementById('page-'+pg).classList.add('on');
+  document.querySelectorAll('.nl').forEach(n => n.classList.remove('on'));
+  if(el) el.classList.add('on');
+  else document.querySelectorAll(`.nl[data-pg="${pg}"]`).forEach(n => n.classList.add('on'));
+  document.getElementById('pageTitle').textContent = PN[pg]||pg;
+  if(pg==='ddt'){ renderDDT(); renderDDTSalvati(); } else if(pg==='misure'){ renderMisure(); renderModelli(); } else ({dashboard:renderDash, clienti:renderC, ordini:renderO, ritiri:renderR, calendario:renderCal})[pg]?.();
+}
+
+// ═══════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════
+function openM(id){ document.getElementById(id).classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); }));
+
+// ═══════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════
+function td(){ return new Date().toISOString().split('T')[0]; }
+function fd(d){ if(!d) return '—'; const p=d.split('-'); return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:d; }
+function ini(n,c){ return ((n[0]||'')+(c[0]||'')).toUpperCase(); }
+function eur(v){ return (v!=null&&v!=='')? '€ '+parseFloat(v).toFixed(2):'—'; }
+function toast(msg, err=false){
+  const t=document.getElementById('toast'); document.getElementById('toast-msg').textContent=msg;
+  t.className='toast show'+(err?' err':''); setTimeout(()=>t.className='toast', 3000);
+}
+function bSt(s){
+  const m={'In lavorazione':'blav','Pronto':'bpro','Consegnato':'bcon','Annullato':'bann'};
+  return `<span class="bx ${m[s]||'blav'}">${s}</span>`;
+}
+function bTp(t){
+  const m={ritiro:'brit',consegna:'bsar',domicilio:'bdom'};
+  const l={ritiro:'Ritiro Sartoria',consegna:'Cons. Sartoria',domicilio:'Domicilio'};
+  return `<span class="bx ${m[t]||''}">${l[t]||t}</span>`;
+}
+function dLbl(dateStr, ora){
+  if(!dateStr) return '';
+  const d = new Date(dateStr+'T00:00:00');
+  const n = new Date(); n.setHours(0,0,0,0);
+  const diff = Math.round((d-n)/86400000);
+  const ot = ora?' '+ora:'';
+  if(diff<0)  return `<span class="ap apsc">⚠ Scaduto ${fd(dateStr)}${ot}</span>`;
+  if(diff===0) return `<span class="ap apog">🔴 OGGI${ot}</span>`;
+  if(diff===1) return `<span class="ap apdo">🟡 DOMANI${ot}</span>`;
+  if(diff<=7)  return `<span class="ap apfu">📅 ${fd(dateStr)}${ot}</span>`;
+  return `<span style="font-size:11px;color:var(--ins);">${fd(dateStr)}${ot}</span>`;
+}
+
+// ═══════════════════════════════════════════
+// AUTOCOMPLETE
+// ═══════════════════════════════════════════
+function acOrd(val){
+  const list = document.getElementById('o-cli-list');
+  if(!val){ list.style.display='none'; return; }
+  const q = val.toLowerCase();
+  const hits = getCli().filter(c => (c.nome+' '+c.cogn+' '+(c.tel||'')).toLowerCase().includes(q));
+  list.innerHTML = '';
+  hits.slice(0,6).forEach(c => {
+    const d = document.createElement('div'); d.className='aci';
+    d.innerHTML = `<strong>${c.nome} ${c.cogn}</strong>${c.tel?' · '+c.tel:''}`;
+    d.onclick = () => {
+      document.getElementById('o-cli-inp').value = c.nome+' '+c.cogn;
+      document.getElementById('o-cli-id').value = c.id;
+      document.getElementById('o-cli-tag').innerHTML = `<span class="bx bpro">✓ ${c.nome} ${c.cogn}</span>`;
+      list.style.display='none';
+    };
+    list.appendChild(d);
+  });
+  // OPZIONE CREA NUOVO CLIENTE — dopo salvataggio torna all'ordine
+  const nw = document.createElement('div'); nw.className='acn';
+  nw.innerHTML = `<svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Crea nuovo cliente "${val}"`;
+  nw.onclick = () => {
+    const parts = val.trim().split(' ');
+    clearCliForm();
+    document.getElementById('c-nome').value = parts[0]||'';
+    document.getElementById('c-cogn').value = parts.slice(1).join(' ')||'';
+    document.getElementById('mCli-t').textContent = 'Nuovo Cliente';
+    list.style.display='none';
+    // salvo il nome per poi ritornare all'ordine
+    window._afterCli = () => {
+      const last = getCli().slice(-1)[0];
+      if(last){
+        document.getElementById('o-cli-inp').value = last.nome+' '+last.cogn;
+        document.getElementById('o-cli-id').value = last.id;
+        document.getElementById('o-cli-tag').innerHTML = `<span class="bx bpro">✓ ${last.nome} ${last.cogn}</span>`;
+      }
+      closeM('mCli');
+      openM('mOrd');
+      renderC();
+      updateCityFil();
+    };
+    closeM('mOrd');
+    openM('mCli');
+  };
+  list.appendChild(nw);
+  list.style.display = 'block';
+}
+
+function acApp(val){
+  const list = document.getElementById('a-cli-list');
+  if(!val){ list.style.display='none'; return; }
+  const q = val.toLowerCase();
+  const hits = getCli().filter(c => (c.nome+' '+c.cogn).toLowerCase().includes(q));
+  list.innerHTML='';
+  hits.slice(0,5).forEach(c => {
+    const d = document.createElement('div'); d.className='aci';
+    d.innerHTML = `<strong>${c.nome} ${c.cogn}</strong>`;
+    d.onclick = () => {
+      document.getElementById('a-cli-inp').value = c.nome+' '+c.cogn;
+      document.getElementById('a-cli-id').value = c.id;
+      fillOrdSel(c.id);
+      list.style.display='none';
+    };
+    list.appendChild(d);
+  });
+  list.style.display = list.children.length ? 'block':'none';
+}
+
+document.addEventListener('click', e => {
+  if(!e.target.closest('.acw')) document.querySelectorAll('.acl').forEach(l => l.style.display='none');
+});
+
+// ═══════════════════════════════════════════
+// CLIENTI
+// ═══════════════════════════════════════════
+function openNewCli(){
+  clearCliForm();
+  document.getElementById('mCli-t').textContent = 'Nuovo Cliente';
+  openM('mCli');
+}
+function clearCliForm(){
+  ['c-id','c-nome','c-cogn','c-tel','c-email','c-ind','c-cit','c-cf','c-nasc','c-note',
+   'm-col','m-spa','m-pet','m-vit','m-fia','m-man','m-pol','m-dor',
+   'm-lgj','m-gir','m-lpn','m-cav','m-cos','m-gin','m-fon','m-tag'
+  ].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+}
+function fillCliForm(c){
+  const f=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||''; };
+  f('c-id',c.id); f('c-nome',c.nome); f('c-cogn',c.cogn); f('c-tel',c.tel); f('c-email',c.email);
+  f('c-ind',c.ind); f('c-cit',c.cit); f('c-cf',c.cf); f('c-nasc',c.nasc); f('c-note',c.note);
+  const m=c.mis||{};
+  ['col','spa','pet','vit','fia','man','pol','dor','lgj','gir','lpn','cav','cos','gin','fon','tag'].forEach(k => f('m-'+k, m[k]));
+}
+function getMis(){
+  const ks=['col','spa','pet','vit','fia','man','pol','dor','lgj','gir','lpn','cav','cos','gin','fon','tag'];
+  const m={}; ks.forEach(k=>{ const v=document.getElementById('m-'+k)?.value; if(v) m[k]=v; }); return m;
+}
+async function salvaCli(){
+  const nome = document.getElementById('c-nome').value.trim();
+  const cogn = document.getElementById('c-cogn').value.trim();
+  if(!nome||!cogn){ toast('Nome e Cognome obbligatori',true); return; }
+  const editId = document.getElementById('c-id').value;
+  const existing = getCli().find(x=>x.id===editId);
+  const c = {
+    id: editId||Date.now().toString(), nome, cogn,
+    tel: document.getElementById('c-tel').value.trim(),
+    email: document.getElementById('c-email').value.trim(),
+    ind: document.getElementById('c-ind').value.trim(),
+    cit: document.getElementById('c-cit').value.trim(),
+    cf: document.getElementById('c-cf').value.trim(),
+    nasc: document.getElementById('c-nasc').value,
+    note: document.getElementById('c-note').value.trim(),
+    mis: getMis(),
+    cr: existing?.cr||td()
+  };
+  showLoading(true);
+  const ok = await dbSaveCli(c);
+  if(ok){ await dbGetClienti(); }
+  showLoading(false);
+  if(!ok) return;
+  toast(editId ? 'Cliente aggiornato!' : 'Cliente salvato!');
+  updateCityFil(); renderC(); renderDash();
+  if(window._afterCli){ window._afterCli(); window._afterCli=null; }
+  else closeM('mCli');
+}
+function editCli(id){
+  const c = getCli().find(x=>x.id===id); if(!c) return;
+  clearCliForm(); fillCliForm(c);
+  document.getElementById('mCli-t').textContent = 'Modifica Cliente';
+  closeM('mDetCli'); openM('mCli');
+}
+async function delCli(id){
+  if(!confirm('Eliminare cliente e relativi ordini?')) return;
+  showLoading(true);
+  // Elimina ordini collegati e loro appuntamenti
+  const ordsToDelete = getOrd().filter(o=>o.cliId===id);
+  for(const o of ordsToDelete){
+    await dbDelApp('auto_'+o.id);
+    await dbDelOrd(o.id);
+  }
+  await dbDelCli(id);
+  await Promise.all([dbGetClienti(), dbGetOrdini(), dbGetApp()]);
+  showLoading(false);
+  renderC(); renderDash(); toast('Cliente eliminato');
+}
+function detCli(id){
+  const c = getCli().find(x=>x.id===id); if(!c) return;
+  document.getElementById('dc-t').textContent = c.nome+' '+c.cogn;
+  document.getElementById('dc-edit').onclick = () => editCli(id);
+  const ords = getOrd().filter(o=>o.cliId===id);
+  const m = c.mis||{};
+  const misH = Object.keys(m).length ? `
+    <div style="background:var(--cr);border-radius:8px;padding:11px;margin-top:11px;">
+      <div style="font-family:Cormorant Garamond,serif;font-size:15px;color:var(--t);margin-bottom:8px;">Misure</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px;">
+        ${[['col','Collo'],['spa','Spalle'],['pet','Petto'],['vit','Vita'],['fia','Fianchi'],['man','Manica'],['pol','Polso'],['dor','Dorso'],['lgj','L.Giacca'],['gir','Girovita'],['lpn','L.Pant.'],['cav','Cavallo'],['cos','Coscia'],['gin','Ginocchio'],['fon','Fondo'],['tag','Taglia']]
+          .filter(([k])=>m[k]).map(([k,l])=>`<div><div style="font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ins);">${l}</div><div style="font-size:13px;font-weight:500;color:var(--t);">${m[k]}${k==='tag'?'':' cm'}</div></div>`).join('')}
+      </div>
+    </div>` : '';
+  document.getElementById('dc-body').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;">
+      ${[['Telefono',c.tel],['Email',c.email],['Indirizzo',c.ind],['Città',c.cit],['CF',c.cf],['Nascita',fd(c.nasc)]]
+        .map(([k,v])=>`<div class="dr"><span class="dk">${k}</span><span class="dv">${v||'—'}</span></div>`).join('')}
+    </div>
+    ${c.note?`<div style="background:var(--cr);border-radius:7px;padding:10px;font-size:13px;margin-top:9px;"><strong>Note:</strong> ${c.note}</div>`:''}
+    ${misH}
+    <div style="font-family:Cormorant Garamond,serif;font-size:16px;color:var(--t);margin:14px 0 6px;border-bottom:1px solid var(--bd);padding-bottom:5px;">Ordini (${ords.length})</div>
+    ${ords.length
+      ? `<table><thead><tr><th>N°</th><th>Articolo</th><th>Consegna</th><th>Importo</th><th>Stato</th></tr></thead>
+         <tbody>${ords.map(o=>`<tr><td><strong>${o.num}</strong></td><td>${o.tipo||''}</td><td>${fd(o.cons)}</td><td>${eur(o.imp)}</td><td>${bSt(o.stato)}</td></tr>`).join('')}</tbody></table>`
+      : '<div style="color:var(--ins);font-size:13px;">Nessun ordine</div>'}
+  `;
+  openM('mDetCli');
+}
+function updateCityFil(){
+  const s = document.getElementById('f-cli-city');
+  const prev = s.value;
+  const cities = [...new Set(getCli().map(c=>c.cit).filter(Boolean))].sort();
+  s.innerHTML = '<option value="">Tutte le città</option>'+cities.map(c=>`<option>${c}</option>`).join('');
+  if(prev) s.value=prev;
+}
+function renderC(){
+  const q = (document.getElementById('q-cli')?.value||'').toLowerCase();
+  const city = document.getElementById('f-cli-city')?.value||'';
+  const list = getCli().filter(c =>
+    (c.nome+' '+c.cogn+' '+(c.email||'')+' '+(c.tel||'')).toLowerCase().includes(q)
+    && (!city||c.cit===city)
+  );
+  const tb = document.getElementById('t-cli');
+  if(!list.length){ tb.innerHTML=`<tr><td colspan="6"><div class="empty"><p>Nessun cliente</p></div></td></tr>`; return; }
+  tb.innerHTML = list.map(c=>`<tr>
+    <td><div class="cc"><div class="av">${ini(c.nome,c.cogn)}</div>
+    <span style="font-weight:500;cursor:pointer;color:var(--t);" onclick="detCli('${c.id}')">${c.nome} ${c.cogn}</span></div></td>
+    <td>${c.tel||'—'}</td><td>${c.email||'—'}</td><td>${c.cit||'—'}</td>
+    <td><strong>${getOrd().filter(o=>o.cliId===c.id).length}</strong></td>
+    <td style="white-space:nowrap;">
+      <button class="btn bh xs" onclick="detCli('${c.id}')">Scheda</button>
+      <button class="btn bh xs" onclick="editCli('${c.id}')">Modifica</button>
+      <button class="btn bd xs" onclick="delCli('${c.id}')">Elimina</button>
+    </td>
+  </tr>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// ORDINI
+// ═══════════════════════════════════════════
+function fillOrdSel(cliId){
+  const s = document.getElementById('a-ord');
+  s.innerHTML = '<option value="">— Nessuno —</option>';
+  (cliId ? getOrd().filter(o=>o.cliId===cliId) : getOrd()).forEach(o => {
+    const opt = document.createElement('option');
+    opt.value=o.id; opt.textContent=o.num+' · '+(o.tipo||'Ordine');
+    s.appendChild(opt);
+  });
+}
+function openModalOrdine(editId){
+  clearOrdForm();
+  if(editId){
+    const o = getOrd().find(x=>x.id===editId); if(!o) return;
+    document.getElementById('mOrd-t').textContent = 'Modifica · '+o.num;
+    document.getElementById('o-id').value = o.id;
+    fillOrdForm(o);
+  } else {
+    document.getElementById('mOrd-t').textContent = 'Nuovo Ordine';
+    document.getElementById('o-data').value = td();
+  }
+  togInd(); openM('mOrd');
+}
+function clearOrdForm(){
+  ['o-id','o-desc','o-tes','o-col','o-fod','o-bot','o-cons','o-note','o-ind'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('o-cli-inp').value='';
+  document.getElementById('o-cli-id').value='';
+  document.getElementById('o-cli-tag').innerHTML='';
+  document.getElementById('o-tipo').value='';
+  document.getElementById('o-mod').value='ritiro';
+  document.getElementById('o-stato').value='In lavorazione';
+  document.getElementById('o-prio').value='normale';
+  document.getElementById('o-imp').value='';
+  document.getElementById('o-acc').value='';
+  document.getElementById('o-sal').value='';
+  document.getElementById('o-data').value=td();
+  document.getElementById('o-ora').value='10:00';
+}
+function fillOrdForm(o){
+  const f=(id,v)=>{ const el=document.getElementById(id); if(el) el.value=v||''; };
+  const c = getCli().find(x=>x.id===o.cliId);
+  document.getElementById('o-cli-inp').value = o.cliNome||'';
+  document.getElementById('o-cli-id').value = o.cliId||'';
+  if(c) document.getElementById('o-cli-tag').innerHTML=`<span class="bx bpro">✓ ${c.nome} ${c.cogn}</span>`;
+  f('o-tipo',o.tipo); f('o-desc',o.desc); f('o-tes',o.tes); f('o-col',o.col); f('o-fod',o.fod); f('o-bot',o.bot);
+  f('o-data',o.dataOrd); f('o-cons',o.cons); f('o-ora',o.ora||'10:00');
+  f('o-mod',o.mod); f('o-ind',o.ind);
+  f('o-imp',o.imp); f('o-acc',o.acc); f('o-sal',o.sal);
+  f('o-stato',o.stato); f('o-prio',o.prio); f('o-note',o.note);
+  togInd();
+}
+function calcS(){
+  const i = parseFloat(document.getElementById('o-imp').value)||0;
+  const a = parseFloat(document.getElementById('o-acc').value)||0;
+  document.getElementById('o-sal').value = (i-a).toFixed(2);
+}
+function togInd(){
+  document.getElementById('o-ind-w').style.display = document.getElementById('o-mod').value==='domicilio'?'flex':'none';
+}
+
+async function salvaOrd(){
+  const tipo = document.getElementById('o-tipo').value;
+  if(!tipo){ toast('Seleziona il tipo articolo',true); return; }
+  const cons = document.getElementById('o-cons').value;
+  if(!cons){ toast('Data consegna obbligatoria',true); return; }
+
+  const editId       = document.getElementById('o-id').value;
+  const cliId        = document.getElementById('o-cli-id').value;
+  const cliNomeInput = document.getElementById('o-cli-inp').value.trim();
+  const imp          = parseFloat(document.getElementById('o-imp').value)||0;
+  const acc          = parseFloat(document.getElementById('o-acc').value)||0;
+
+  showLoading(true);
+
+  // ── Se cliente non è in anagrafica → crea in Supabase ──
+  let finalCliId = cliId||null;
+  if(!cliId && cliNomeInput){
+    const parts = cliNomeInput.trim().split(' ');
+    const newC = {
+      id: 'auto_'+Date.now().toString(),
+      nome: parts[0]||cliNomeInput,
+      cogn: parts.slice(1).join(' ')||'',
+      tel:'', email:'', ind:'', cit:'', cf:'', nasc:'', note:'', mis:{}, cr:td()
+    };
+    await dbSaveCli(newC);
+    finalCliId = newC.id;
+  }
+  await dbGetClienti();
+  const finalC = finalCliId ? getCli().find(x=>x.id===finalCliId) : null;
+
+  // ── Genera numero ordine ──
+  const ordNum = editId ? (getOrd().find(x=>x.id===editId)?.num || await nxtN()) : await nxtN();
+  const ordId  = editId || Date.now().toString();
+
+  const o = {
+    id: ordId,
+    num: ordNum,
+    cliId: finalCliId,
+    cliNome: finalC ? (finalC.nome+' '+finalC.cogn) : cliNomeInput||'—',
+    tipo, desc: document.getElementById('o-desc').value.trim(),
+    tes: document.getElementById('o-tes').value.trim(),
+    col: document.getElementById('o-col').value.trim(),
+    fod: document.getElementById('o-fod').value.trim(),
+    bot: document.getElementById('o-bot').value.trim(),
+    dataOrd: document.getElementById('o-data').value,
+    cons, ora: document.getElementById('o-ora').value||'',
+    mod: document.getElementById('o-mod').value,
+    ind: document.getElementById('o-ind').value.trim(),
+    imp, acc, sal: imp-acc,
+    stato: document.getElementById('o-stato').value,
+    prio: document.getElementById('o-prio').value,
+    note: document.getElementById('o-note').value.trim(),
+    cr: editId ? (getOrd().find(x=>x.id===editId)?.cr||td()) : td()
+  };
+
+  const okOrd = await dbSaveOrd(o);
+
+  // ── CREA AUTOMATICAMENTE VOCE IN RITIRI & CONSEGNE ──
+  if(!editId && okOrd){
+    const tipoApp = o.mod==='domicilio' ? 'domicilio' : 'consegna';
+    const app = {
+      id: 'auto_'+o.id,
+      tipo: tipoApp,
+      data: o.cons, ora: o.ora||'',
+      cliId: o.cliId, cliNome: o.cliNome,
+      ordId: o.id, ordNum: o.num,
+      note: o.mod==='domicilio' ? o.ind : '',
+      done: false, auto: true
+    };
+    await dbSaveApp(app);
+  }
+
+  await Promise.all([dbGetOrdini(), dbGetApp()]);
+  showLoading(false);
+  if(!okOrd) return;
+
+  closeM('mOrd');
+  toast(editId?'Ordine aggiornato!':'Ordine salvato! ✓ Aggiunto in Ritiri & Consegne');
+  updateCityFil(); renderC(); renderO(); renderDash(); renderR();
+}
+
+async function delOrd(id){
+  if(!confirm('Eliminare questo ordine?')) return;
+  showLoading(true);
+  await dbDelApp('auto_'+id);
+  await dbDelOrd(id);
+  await Promise.all([dbGetOrdini(), dbGetApp()]);
+  showLoading(false);
+  renderO(); renderDash(); renderR(); toast('Ordine eliminato');
+}
+
+// ── CAMBIO STATO DIRETTAMENTE IN TABELLA ──
+async function cambiaStato(id, stato){
+  const o = getOrd().find(x=>x.id===id); if(!o) return;
+  o.stato = stato;
+  await dbSaveOrd(o);
+  await dbGetOrdini();
+  renderO(); renderDash();
+}
+
+function detOrd(id){
+  const o = getOrd().find(x=>x.id===id); if(!o) return;
+  document.getElementById('det-t').textContent = 'Ordine · '+o.num;
+  document.getElementById('det-edit').onclick = () => { closeM('mDet'); openModalOrdine(o.id); };
+  const sc = o.sal>0?'pvr':o.sal<0?'pvg':'pvt';
+  document.getElementById('det-body').innerHTML = `
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+      ${bSt(o.stato)} ${o.prio==='urgente'?'<span class="bx" style="background:#fce4ec;color:#c62828;">⚡ Urgente</span>':''} ${bTp(o.mod)}
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+      <div class="card" style="padding:13px;margin:0;">
+        <div style="font-family:Cormorant Garamond,serif;font-size:15px;color:var(--t);margin-bottom:8px;">Articolo</div>
+        ${[['Cliente',o.cliNome],['Tipo',o.tipo],['Descrizione',o.desc],['Tessuto',o.tes],['Colore',o.col],['Fodero',o.fod],['Bottoni',o.bot]]
+          .filter(([,v])=>v).map(([k,v])=>`<div class="dr"><span class="dk">${k}</span><span class="dv">${v}</span></div>`).join('')}
+      </div>
+      <div class="card" style="padding:13px;margin:0;">
+        <div style="font-family:Cormorant Garamond,serif;font-size:15px;color:var(--t);margin-bottom:8px;">Consegna</div>
+        ${[['Data Ordine',fd(o.dataOrd)],['Data Consegna',fd(o.cons)],['Orario',o.ora||'—'],
+           ['Modalità',o.mod==='ritiro'?'Ritiro in Sartoria':'Consegna a Domicilio'],['Indirizzo',o.ind]]
+          .filter(([,v])=>v&&v!=='—').map(([k,v])=>`<div class="dr"><span class="dk">${k}</span><span class="dv">${v}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="card" style="padding:13px;margin-bottom:14px;">
+      <div style="font-family:Cormorant Garamond,serif;font-size:15px;color:var(--t);margin-bottom:8px;">Pagamento</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--bd);border-radius:8px;overflow:hidden;">
+        <div style="padding:11px;text-align:center;border-right:1px solid var(--bd);">
+          <div style="font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ins);margin-bottom:3px;">Totale</div>
+          <div class="pv pvt">${eur(o.imp)}</div>
+        </div>
+        <div style="padding:11px;text-align:center;border-right:1px solid var(--bd);">
+          <div style="font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ins);margin-bottom:3px;">Acconto</div>
+          <div class="pv pvg">− ${eur(o.acc)}</div>
+        </div>
+        <div style="padding:11px;text-align:center;">
+          <div style="font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ins);margin-bottom:3px;">Saldo Dovuto</div>
+          <div class="pv ${sc}">${eur(o.sal)}</div>
+        </div>
+      </div>
+      ${o.imp>0?`<div class="prog" style="margin-top:9px;"><div class="pf" style="width:${Math.min(100,Math.round(o.acc/o.imp*100))}%"></div></div>
+      <div style="font-size:11px;color:var(--ins);margin-top:3px;text-align:right;">${Math.min(100,Math.round(o.acc/o.imp*100))}% pagato</div>`:''}
+    </div>
+    ${o.note?`<div style="background:var(--cr);border-radius:7px;padding:11px;font-size:13px;margin-bottom:12px;"><strong>Note:</strong> ${o.note}</div>`:''}
+    <div>
+      <label style="font-size:9.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ins);">Cambia Stato</label>
+      <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap;">
+        ${['In lavorazione','Pronto','Consegnato','Annullato'].map(s=>
+          `<button class="btn sm ${o.stato===s?'bp':'bh'}" onclick="cambiaStato('${o.id}','${s}');detOrd('${o.id}');">${s}</button>`
+        ).join('')}
+      </div>
+    </div>
+  `;
+  openM('mDet');
+}
+
+function renderO(){
+  const q   = (document.getElementById('q-ord')?.value||'').toLowerCase();
+  const fst = document.getElementById('f-ord-stato')?.value||'';
+  const fmd = document.getElementById('f-ord-mod')?.value||'';
+  const fpr = document.getElementById('f-ord-prio')?.value||'';
+  const fme = document.getElementById('f-ord-mese')?.value||'';
+  const list = [...getOrd()].filter(o =>
+    (o.num+' '+o.cliNome+' '+(o.tipo||'')+' '+(o.tes||'')).toLowerCase().includes(q)
+    && (!fst||o.stato===fst) && (!fmd||o.mod===fmd)
+    && (!fpr||o.prio===fpr) && (!fme||o.cons?.startsWith(fme))
+  );
+  const tb = document.getElementById('t-ord');
+  if(!list.length){ tb.innerHTML=`<tr><td colspan="9"><div class="empty"><p>Nessun ordine</p></div></td></tr>`; return; }
+  tb.innerHTML = list.map(o => {
+    const sc = o.sal>0?'color:var(--red);font-weight:600;':o.sal===0?'color:var(--gr);':'';
+    return `<tr>
+      <td><strong style="cursor:pointer;color:var(--t);" onclick="detOrd('${o.id}')">${o.num}</strong>${o.prio==='urgente'?' ⚡':''}</td>
+      <td><span style="cursor:pointer;" onclick="detCli('${o.cliId}')">${o.cliNome}</span></td>
+      <td>${o.tipo||'—'}</td>
+      <td>${fd(o.cons)}</td>
+      <td style="font-weight:500;color:var(--t);">${o.ora||'—'}</td>
+      <td>${eur(o.imp)}</td>
+      <td><span style="${sc}">${eur(o.sal)}</span></td>
+      <td>
+        <select class="no-print" style="font-size:11px;padding:4px 7px;border-radius:5px;border:1.5px solid var(--bd);cursor:pointer;background:${o.stato==='Consegnato'?'#e8f5ee':o.stato==='In lavorazione'?'#fff4e0':o.stato==='Pronto'?'#e3f0f5':o.stato==='Annullato'?'#fceaea':'#fff'};color:${o.stato==='Consegnato'?'#2d7a4f':o.stato==='In lavorazione'?'#b07200':o.stato==='Pronto'?'#025468':o.stato==='Annullato'?'#b33a3a':'#1c1c1c'};font-weight:600;"
+          onchange="cambiaStato('${o.id}',this.value)">
+          ${['In lavorazione','Pronto','Consegnato','Annullato'].map(s=>
+            `<option${o.stato===s?' selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td style="white-space:nowrap;">
+        <button class="btn bh xs no-print" onclick="detOrd('${o.id}')">Dettaglio</button>
+        <button class="btn bh xs no-print" onclick="openModalOrdine('${o.id}')">Modifica</button>
+        <button class="btn bd xs no-print" onclick="delOrd('${o.id}')">Elimina</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════
+// APPUNTAMENTI
+// ═══════════════════════════════════════════
+function openNewApp(){
+  ['a-cli-inp','a-data','a-note'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('a-cli-id').value='';
+  document.getElementById('a-ora').value='10:00';
+  document.getElementById('a-dur').value='30';
+  document.getElementById('a-tipo').value='ritiro';
+  fillOrdSel('');
+  openM('mApp');
+}
+async function salvaApp(){
+  const data = document.getElementById('a-data').value;
+  if(!data){ toast('Inserisci la data',true); return; }
+  const cliId  = document.getElementById('a-cli-id').value;
+  const ordId  = document.getElementById('a-ord').value;
+  const ord    = ordId ? getOrd().find(o=>o.id===ordId) : null;
+  const app = {
+    id: Date.now().toString(),
+    tipo: document.getElementById('a-tipo').value,
+    data, ora: document.getElementById('a-ora').value||'',
+    dur: document.getElementById('a-dur').value||30,
+    cliId, cliNome: document.getElementById('a-cli-inp').value.trim(),
+    ordId, ordNum: ord?ord.num:'',
+    note: document.getElementById('a-note').value.trim(),
+    done: false, auto: false
+  };
+  showLoading(true);
+  await dbSaveApp(app);
+  await dbGetApp();
+  showLoading(false);
+  closeM('mApp'); toast('Appuntamento salvato!');
+  renderR(); renderDash(); renderCal();
+}
+async function toggleDone(id){
+  const a = getApp().find(x=>x.id===id); if(!a) return;
+  a.done = !a.done;
+  await dbSaveApp(a);
+  await dbGetApp();
+  renderR(); renderDash(); toast(a.done?'Segnato come completato!':'Rimesso in attesa');
+}
+async function delApp(id){
+  if(!confirm('Eliminare appuntamento?')) return;
+  showLoading(true);
+  await dbDelApp(id);
+  await dbGetApp();
+  showLoading(false);
+  renderR(); renderCal(); renderDash(); toast('Eliminato');
+}
+
+// ═══════════════════════════════════════════
+// RITIRI & CONSEGNE
+// ═══════════════════════════════════════════
+function resetFiltriRC(){
+  ['f-rc-tipo','f-rc-stato','f-rc-per'].forEach(id=>document.getElementById(id).value='');
+  ['f-rc-da','f-rc-al'].forEach(id=>document.getElementById(id).value='');
+  renderR();
+}
+function renderR(){
+  const fTipo = document.getElementById('f-rc-tipo')?.value||'';
+  const fStat = document.getElementById('f-rc-stato')?.value||'';
+  const fPer  = document.getElementById('f-rc-per')?.value||'';
+  const fDa   = document.getElementById('f-rc-da')?.value||'';
+  const fAl   = document.getElementById('f-rc-al')?.value||'';
+  const now   = new Date(); now.setHours(0,0,0,0);
+
+  let apps = [...getApp()].filter(a => {
+    if(fTipo && a.tipo!==fTipo) return false;
+    if(fStat==='pending' && a.done) return false;
+    if(fStat==='done' && !a.done) return false;
+    if(fDa && a.data < fDa) return false;
+    if(fAl && a.data > fAl) return false;
+    if(fPer){
+      const d = new Date(a.data+'T00:00:00');
+      if(fPer==='oggi' && a.data!==td()) return false;
+      if(fPer==='sett'){ const f=new Date(now);f.setDate(f.getDate()+7); if(d<now||d>f) return false; }
+      if(fPer==='mese'){ const f=new Date(now);f.setDate(f.getDate()+30); if(d<now||d>f) return false; }
+    }
+    return true;
+  }).sort((a,b) => {
+    const dc = a.data.localeCompare(b.data);
+    return dc || (a.ora||'').localeCompare(b.ora||'');
+  });
+
+  const el = document.getElementById('rc-list');
+  if(!apps.length){ el.innerHTML=`<div class="empty"><p>Nessun risultato</p><span>Cambia i filtri o aggiungi un appuntamento</span></div>`; return; }
+
+  const TL = {ritiro:'Ritiro in Sartoria', consegna:'Consegna Sartoria', domicilio:'Consegna Domicilio'};
+  el.innerHTML = apps.map(a => `
+    <div class="rci ${a.done?'done':''}">
+      <div class="rdot ${a.tipo}"></div>
+      <div class="rdt"><div class="dd">${fd(a.data)}</div><div class="dt">${a.ora||'—'}</div></div>
+      <div class="ri">
+        <div class="rname">${a.cliNome||'—'} ${a.ordNum?`<span style="color:var(--ins);font-size:11px;">· ${a.ordNum}</span>`:''}</div>
+        <div class="rsub">${TL[a.tipo]||a.tipo}${a.auto?' <em style="font-size:10px;color:var(--ins);">(da ordine)</em>':''}${a.note?' · '+a.note:''}</div>
+        <div>${dLbl(a.data,a.ora)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+        ${bTp(a.tipo)}
+        <div style="display:flex;gap:5px;margin-top:2px;">
+          ${a.done
+            ? `<span class="bx bdone">✓ Completato</span>
+               <button class="btn bw xs no-print" onclick="toggleDone('${a.id}')">↩ Annulla</button>`
+            : `<button class="btn bok xs no-print" onclick="toggleDone('${a.id}')">
+                 <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                 ${a.tipo==='ritiro'?'Ritirato':'Consegnato'}
+               </button>`
+          }
+          <button class="btn bd xs no-print" onclick="delApp('${a.id}')">×</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════
+function renderDash(){
+  const cs=getCli(), os=getOrd(), as=getApp();
+  document.getElementById('s-cli').textContent = cs.length;
+  document.getElementById('s-ord').textContent = os.length;
+  document.getElementById('s-lav').textContent = os.filter(o=>o.stato==='In lavorazione').length;
+  document.getElementById('s-con').textContent = os.filter(o=>o.stato==='Consegnato').length;
+  document.getElementById('s-eur').textContent = '€'+os.reduce((s,o)=>s+(parseFloat(o.acc)||0),0).toFixed(0);
+
+  // Alert
+  const urg  = os.filter(o=>o.prio==='urgente'&&o.stato!=='Consegnato'&&o.stato!=='Annullato');
+  const scad = as.filter(a=>!a.done&&a.data<td());
+  let ah='';
+  if(urg.length)  ah+=`<div class="alb alr no-print"><span style="font-size:16px;">⚡</span><span style="font-size:13px;font-weight:500;color:#c62828;">${urg.length} ordine/i urgente/i in lavorazione</span><button class="btn sm no-print" style="margin-left:auto;background:#c62828;color:#fff;" onclick="document.getElementById('f-ord-prio').value='urgente';go('ordini',null);">Vedi →</button></div>`;
+  if(scad.length) ah+=`<div class="alb ala no-print"><span style="font-size:16px;">⚠️</span><span style="font-size:13px;font-weight:500;color:var(--wa);">${scad.length} appuntamento/i scaduto/i non completato/i</span><button class="btn sm no-print" style="margin-left:auto;background:var(--wa);color:#fff;" onclick="document.getElementById('f-rc-stato').value='pending';go('ritiri',null);">Vedi →</button></div>`;
+  document.getElementById('dash-al').innerHTML = ah;
+
+  // Oggi e domani
+  const todStr = td();
+  const dom = new Date(); dom.setDate(dom.getDate()+1);
+  const domStr = dom.toISOString().split('T')[0];
+  const od = as.filter(a=>a.data===todStr||a.data===domStr)
+    .sort((a,b)=>a.data.localeCompare(b.data)||(a.ora||'').localeCompare(b.ora||''));
+  const TL2 = {ritiro:'Ritiro',consegna:'Cons. Sartoria',domicilio:'Domicilio'};
+  const odEl = document.getElementById('d-ogdom');
+  if(!od.length){
+    odEl.innerHTML = '<div class="empty" style="padding:14px;"><p>Nessuno oggi/domani</p></div>';
+  } else {
+    odEl.innerHTML = '<div style="display:flex;flex-direction:column;gap:6px;">'+od.map(a=>`
+      <div style="display:flex;align-items:center;gap:11px;padding:9px 13px;background:var(--cr);border-radius:8px;border:1px solid var(--bd);">
+        <div class="rdot ${a.tipo}"></div>
+        <div style="min-width:75px;font-size:12px;font-weight:600;color:var(--t);">${a.data===todStr?'OGGI':'DOM'} ${a.ora||''}</div>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:500;">${a.cliNome||'—'} ${a.ordNum?`<span style="color:var(--ins);">· ${a.ordNum}</span>`:''}</div>
+          <div style="font-size:11px;color:var(--ins);">${TL2[a.tipo]||a.tipo}</div>
+        </div>
+        ${a.done
+          ? '<span class="bx bdone">✓ Fatto</span>'
+          : `<button class="btn bok xs no-print" onclick="toggleDone('${a.id}');renderDash();">${a.tipo==='ritiro'?'✓ Ritirato':'✓ Consegnato'}</button>`
+        }
+      </div>`).join('')+'</div>';
+  }
+
+  // Ultimi ordini
+  const lo = [...os].slice(-5).reverse();
+  document.getElementById('d-ord').innerHTML = lo.length
+    ? lo.map(o=>`<tr>
+        <td><strong>${o.num}</strong>${o.prio==='urgente'?' ⚡':''}</td>
+        <td>${o.cliNome}</td><td>${o.tipo||'—'}</td>
+        <td>${fd(o.cons)}${o.ora?' '+o.ora:''}</td>
+        <td>${bSt(o.stato)}</td>
+      </tr>`).join('')
+    : `<tr><td colspan="5"><div class="empty"><p>Nessun ordine</p></div></td></tr>`;
+
+  // Prossimi 14gg
+  const nt=new Date(); nt.setHours(0,0,0,0);
+  const lim=new Date(nt); lim.setDate(lim.getDate()+14);
+  const pr = as
+    .filter(a=>{ const d=new Date(a.data+'T00:00:00'); return d>=nt&&d<=lim&&!a.done; })
+    .sort((a,b)=>a.data.localeCompare(b.data)||(a.ora||'').localeCompare(b.ora||''))
+    .slice(0,8);
+  const pEl = document.getElementById('d-pros');
+  pEl.innerHTML = pr.length
+    ? '<div style="display:flex;flex-direction:column;gap:5px;">'+pr.map(a=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);">
+          <div class="rdot ${a.tipo}"></div>
+          <div style="flex:1;">
+            <div style="font-size:12.5px;font-weight:500;">${a.cliNome||'—'}</div>
+            <div>${dLbl(a.data,a.ora)}</div>
+          </div>
+        </div>`).join('')+'</div>'
+    : '<div class="empty" style="padding:14px;"><p>Nessuno</p></div>';
+}
+
+// ═══════════════════════════════════════════
+// CALENDARIO
+// ═══════════════════════════════════════════
+let cY=new Date().getFullYear(), cM=new Date().getMonth();
+function calPrev(){ cM--; if(cM<0){cM=11;cY--;} renderCal(); }
+function calNext(){ cM++; if(cM>11){cM=0;cY++;} renderCal(); }
+function renderCal(){
+  const mesi=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+  document.getElementById('cal-title').textContent = mesi[cM]+' '+cY;
+  const first = new Date(cY,cM,1).getDay();
+  const off   = (first+6)%7;
+  const dim   = new Date(cY,cM+1,0).getDate();
+  const dip   = new Date(cY,cM,0).getDate();
+  const tnow  = new Date();
+  const apps  = getApp();
+  const ga    = (y,m,d) => { const s=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; return apps.filter(a=>a.data===s); };
+  let h='';
+  const grid = document.getElementById('cal-grid');
+  grid.innerHTML = ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(g=>`<div class="cdn">${g}</div>`).join('');
+  for(let i=0;i<off;i++) h+=`<div class="cd other"><div class="cdn2">${dip-off+i+1}</div></div>`;
+  for(let d=1;d<=dim;d++){
+    const da   = ga(cY,cM,d);
+    const isT  = tnow.getDate()===d&&tnow.getMonth()===cM&&tnow.getFullYear()===cY;
+    const ds   = `${cY}-${String(cM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    h += `<div class="cd${isT?' today':''}${da.length?' has':''}" onclick="showCalDay('${ds}')">
+      <div class="cdn2">${isT?`<div style="background:var(--t);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;">${d}</div>`:d}</div>
+      ${da.slice(0,2).map(a=>`<div class="ce ${a.tipo}">${a.cliNome||a.tipo}</div>`).join('')}
+      ${da.length>2?`<div style="font-size:9px;color:var(--ins);">+${da.length-2}</div>`:''}
+    </div>`;
+  }
+  const rem=(7-(off+dim)%7)%7;
+  for(let d=1;d<=rem;d++) h+=`<div class="cd other"><div class="cdn2">${d}</div></div>`;
+  grid.innerHTML += h;
+}
+function showCalDay(ds){
+  const p=ds.split('-');
+  document.getElementById('cal-day-t').textContent = `${p[2]}/${p[1]}/${p[0]}`;
+  const TL={ritiro:'Ritiro',consegna:'Cons. Sartoria',domicilio:'Domicilio'};
+  const apps=getApp().filter(a=>a.data===ds).sort((a,b)=>(a.ora||'').localeCompare(b.ora||''));
+  const el=document.getElementById('cal-ag');
+  if(!apps.length){ el.innerHTML='<div class="empty"><p>Nessun appuntamento</p></div>'; return; }
+  el.innerHTML='<div style="display:flex;flex-direction:column;gap:7px;">'+apps.map(a=>`
+    <div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--bd);">
+      <div class="rdot ${a.tipo}"></div>
+      <div style="min-width:36px;font-size:12px;font-weight:600;color:var(--t);">${a.ora||'—'}</div>
+      <div style="flex:1;"><div style="font-size:12.5px;font-weight:500;">${a.cliNome||'—'}</div>
+      <div style="font-size:11px;color:var(--ins);">${TL[a.tipo]||a.tipo}${a.ordNum?' · '+a.ordNum:''}</div></div>
+      <div style="display:flex;gap:4px;">
+        ${a.done
+          ? '<span class="bx bdone" style="font-size:10px;">✓</span>'
+          : `<button class="btn bok xs" onclick="toggleDone('${a.id}');showCalDay('${ds}');">✓</button>`}
+        <button class="btn bd xs" onclick="delApp('${a.id}');showCalDay('${ds}');">×</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+// ═══════════════════════════════════════════
+// STAMPA
+// ═══════════════════════════════════════════
+function stampa(){
+  const pa=document.getElementById('print-area');
+  pa.innerHTML=`<div style="font-family:Cormorant Garamond,serif;max-width:660px;margin:0 auto;padding:34px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px;padding-bottom:16px;border-bottom:2px solid #025468;">
+      <div><div style="font-size:27px;font-weight:500;color:#025468;">Sartoria Korallo</div><div style="font-size:11px;letter-spacing:4px;color:#888;margin-top:2px;">MILANO</div></div>
+      <div style="text-align:right;font-size:13px;color:#555;">
+        <div style="font-size:17px;font-weight:500;color:#025468;">${document.getElementById('det-t').textContent}</div>
+        <div>Data: ${new Date().toLocaleDateString('it-IT')}</div>
+      </div>
+    </div>
+    <div style="font-size:13px;line-height:1.7;">${document.getElementById('det-body').innerHTML}</div>
+    <div style="margin-top:42px;padding-top:16px;border-top:1px solid #ccc;display:flex;justify-content:space-between;font-size:12px;color:#888;">
+      <div>Sartoria Korallo · Milano</div><div>Firma cliente: _______________________</div>
+    </div>
+  </div>`;
+  pa.style.display='block';
+  window.print();
+  setTimeout(()=>{ pa.style.display='none'; pa.innerHTML=''; }, 1000);
+}
+
+// ═══════════════════════════════════════════
+// DDT
+// ═══════════════════════════════════════════
+const SK = {
+  nome:  'Sartoria Korallo S.r.l.',
+  ind:   'Piazza Armando Diaz 1, 20122 Milano (MI)',
+  ind2:  'Entrata da Via Rastrelli 2, 20122 Milano (MI)',
+  pi:    '13561840961',
+  cf:    '13561840961',
+  sdi:   'M5UXCR1',
+  email: 'sartoriakorallo@gmail.com'
+};
+
+// ── Numero DDT progressivo da Supabase ──
+async function nextDDTNum(){
+  const {data} = await sb.from('ddt').select('num');
+  if(data && data.length){
+    const nums = data.map(r => parseInt((r.num||'DDT-0000').replace('DDT-',''))||0);
+    return 'DDT-'+String(Math.max(...nums)+1).padStart(4,'0');
+  }
+  return 'DDT-0001';
+}
+
+// ── Tab switcher ──
+function ddtTab(tab){
+  document.getElementById('ddt-panel-ord').style.display = tab==='ord' ? 'block' : 'none';
+  document.getElementById('ddt-panel-sal').style.display = tab==='sal' ? 'block' : 'none';
+  document.getElementById('ddt-tab-ord').style.cssText = 'padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid '+(tab==='ord'?'var(--t)':'transparent')+';margin-bottom:-2px;color:'+(tab==='ord'?'var(--t)':'var(--ins)')+';';
+  document.getElementById('ddt-tab-sal').style.cssText = 'padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;border-bottom:2px solid '+(tab==='sal'?'var(--t)':'transparent')+';margin-bottom:-2px;color:'+(tab==='sal'?'var(--t)':'var(--ins)')+';';
+  if(tab==='sal') renderDDTSalvati();
+}
+
+// ── Lista ordini (tab Da Ordini) ──
+function renderDDT(){
+  const q   = (document.getElementById('q-ddt')?.value||'').toLowerCase();
+  const fst = document.getElementById('f-ddt-stato')?.value||'';
+  const list = [...getOrd()].filter(o =>
+    (o.num+' '+o.cliNome+' '+(o.tipo||'')).toLowerCase().includes(q)
+    && (!fst||o.stato===fst)
+  );
+  const tb = document.getElementById('t-ddt');
+  if(!tb) return;
+  if(!list.length){ tb.innerHTML='<tr><td colspan="7"><div class="empty"><p>Nessun ordine trovato</p></div></td></tr>'; return; }
+  tb.innerHTML = list.map(o =>
+    '<tr>'
+    +'<td><strong>'+o.num+'</strong>'+(o.prio==='urgente'?' ⚡':'')+'</td>'
+    +'<td>'+o.cliNome+'</td>'
+    +'<td>'+(o.tipo||'—')+'</td>'
+    +'<td>'+fd(o.cons)+(o.ora?' '+o.ora:'')+'</td>'
+    +'<td>'+eur(o.imp)+'</td>'
+    +'<td>'+bSt(o.stato)+'</td>'
+    +'<td><button class="btn bp xs no-print" data-id="'+o.id+'" onclick="apriDDT(this.dataset.id)">📄 Genera DDT</button></td>'
+    +'</tr>'
+  ).join('');
+}
+
+// ── Lista DDT salvati (tab DDT Salvati) ──
+function renderDDTSalvati(){
+  const q = (document.getElementById('q-ddt-sal')?.value||'').toLowerCase();
+  const list = getDDT().filter(d =>
+    ((d.num||'')+' '+(d.dest?.nome||'')+' '+(d.art?.desc||'')).toLowerCase().includes(q)
+  );
+  const tb = document.getElementById('t-ddt-sal');
+  if(!tb) return;
+  if(!list.length){
+    tb.innerHTML='<tr><td colspan="8"><div class="empty"><p>Nessun DDT salvato</p><span>Genera un DDT da un ordine o usa + Nuovo DDT</span></div></td></tr>';
+    return;
+  }
+  tb.innerHTML = list.map((d,i) =>
+    '<tr>'
+    +'<td><strong style="color:var(--t);">'+d.num+'</strong></td>'
+    +'<td>'+fd(d.data)+'</td>'
+    +'<td><strong>'+(d.dest?.nome||'—')+'</strong>'+(d.dest?.cit?'<br><small style="color:var(--ins);">'+d.dest.cit+'</small>':'')+'</td>'
+    +'<td>'+(d.art?.desc||'—')+'</td>'
+    +'<td>'+fd(d.cons)+(d.ora?' '+d.ora:'')+'</td>'
+    +'<td>'+eur(d.imp)+'</td>'
+    +'<td style="font-weight:600;color:'+(d.sal>0?'#c0392b':d.sal===0?'#2d7a4f':'var(--t)')+';">'+eur(d.sal)+'</td>'
+    +'<td style="white-space:nowrap;">'
+      +'<button class="btn bp xs no-print" data-idx="'+i+'" onclick="ristampaDDT(this.dataset.idx)">🖨 Stampa</button> '
+      +'<button class="btn bd xs no-print" data-id="'+d.id+'" onclick="eliminaDDT(this.dataset.id)">× Elimina</button>'
+    +'</td>'
+    +'</tr>'
+  ).join('');
+}
+
+// ── Ristampa un DDT già salvato ──
+function ristampaDDT(idx){
+  const list = getDDT();
+  const d = list[parseInt(idx)];
+  if(!d) return;
+  mostraDDT(d);
+}
+
+// ── Elimina DDT ──
+async function eliminaDDT(id){
+  if(!confirm('Eliminare questo DDT?')) return;
+  showLoading(true);
+  await dbDelDDT(id);
+  await dbGetDDT();
+  showLoading(false);
+  renderDDTSalvati();
+  toast('DDT eliminato');
+}
+
+// ── Apri DDT da ordine esistente → pre-compila form ──
+async function apriDDT(ordId){
+  const o = getOrd().find(x=>x.id===ordId); if(!o) return;
+  const c = getCli().find(x=>x.id===o.cliId)||{};
+  showLoading(true);
+  const num = await nextDDTNum();
+  showLoading(false);
+  document.getElementById('ddt-num-field').value  = num;
+  document.getElementById('ddt-data').value       = td();
+  document.getElementById('ddt-cli-inp').value    = o.cliNome||'';
+  document.getElementById('ddt-cli-id').value     = o.cliId||'';
+  document.getElementById('ddt-cli-tag').innerHTML= o.cliNome?'<span class="bx bpro">✓ '+o.cliNome+'</span>':'';
+  document.getElementById('ddt-dest-nome').value  = o.cliNome||'';
+  document.getElementById('ddt-dest-ind').value   = c.ind||'';
+  document.getElementById('ddt-dest-cit').value   = c.cit||'';
+  document.getElementById('ddt-dest-cf').value    = c.cf||'';
+  document.getElementById('ddt-dest-tel').value   = c.tel||'';
+  document.getElementById('ddt-articolo').value   = o.tipo||'';
+  document.getElementById('ddt-tessuto').value    = o.tes||'';
+  document.getElementById('ddt-colore').value     = o.col||'';
+  document.getElementById('ddt-desc').value       = o.desc||'';
+  document.getElementById('ddt-fodero').value     = o.fod||'';
+  document.getElementById('ddt-qty').value        = '1';
+  document.getElementById('ddt-cons').value       = o.cons||'';
+  document.getElementById('ddt-ora').value        = o.ora||'10:00';
+  document.getElementById('ddt-mod').value        = o.mod||'ritiro';
+  document.getElementById('ddt-causale').value    = 'Vendita / Consegna Capo';
+  document.getElementById('ddt-ordnum').value     = o.num||'';
+  document.getElementById('ddt-imp').value        = o.imp||'';
+  document.getElementById('ddt-acc').value        = o.acc||'';
+  document.getElementById('ddt-sal').value        = o.sal||'';
+  document.getElementById('ddt-note').value       = o.note||'';
+  openM('mNuovoDDT');
+}
+
+// ── Apri form DDT vuoto ──
+async function openNuovoDDT(){
+  showLoading(true);
+  const num = await nextDDTNum();
+  showLoading(false);
+  ['ddt-cli-inp','ddt-cli-id','ddt-dest-nome','ddt-dest-ind','ddt-dest-cit',
+   'ddt-dest-cf','ddt-dest-tel','ddt-articolo','ddt-tessuto','ddt-colore',
+   'ddt-desc','ddt-fodero','ddt-cons','ddt-ordnum','ddt-imp','ddt-acc','ddt-sal','ddt-note'
+  ].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('ddt-cli-tag').innerHTML = '';
+  document.getElementById('ddt-num-field').value   = num;
+  document.getElementById('ddt-data').value        = td();
+  document.getElementById('ddt-qty').value         = '1';
+  document.getElementById('ddt-ora').value         = '10:00';
+  document.getElementById('ddt-mod').value         = 'ritiro';
+  document.getElementById('ddt-causale').value     = 'Vendita / Consegna Capo';
+  openM('mNuovoDDT');
+}
+
+// ── Autocomplete cliente nel form DDT ──
+function acDDT(val){
+  const list = document.getElementById('ddt-cli-list');
+  if(!val||val.length<2){ list.style.display='none'; return; }
+  const q = val.toLowerCase();
+  const hits = getCli().filter(c=>(c.nome+' '+c.cogn).toLowerCase().includes(q));
+  list.innerHTML='';
+  hits.slice(0,6).forEach(c=>{
+    const d = document.createElement('div'); d.className='aci';
+    d.innerHTML = '<strong>'+c.nome+' '+c.cogn+'</strong>'+(c.tel?' · '+c.tel:'');
+    d.onclick = ()=>{
+      const nome = c.nome+' '+c.cogn;
+      document.getElementById('ddt-cli-inp').value   = nome;
+      document.getElementById('ddt-cli-id').value    = c.id;
+      document.getElementById('ddt-cli-tag').innerHTML = '<span class="bx bpro">✓ '+nome+'</span>';
+      document.getElementById('ddt-dest-nome').value = nome;
+      document.getElementById('ddt-dest-ind').value  = c.ind||'';
+      document.getElementById('ddt-dest-cit').value  = c.cit||'';
+      document.getElementById('ddt-dest-cf').value   = c.cf||'';
+      document.getElementById('ddt-dest-tel').value  = c.tel||'';
+      list.style.display='none';
+    };
+    list.appendChild(d);
+  });
+  list.style.display = list.children.length ? 'block' : 'none';
+}
+
+// ── Calcola saldo ──
+function calcDDTSaldo(){
+  const i = parseFloat(document.getElementById('ddt-imp').value)||0;
+  const a = parseFloat(document.getElementById('ddt-acc').value)||0;
+  document.getElementById('ddt-sal').value = (i-a).toFixed(2);
+}
+
+// ── Genera, salva su Supabase e mostra DDT ──
+async function generaDDTManuale(){
+  const articolo = document.getElementById('ddt-articolo').value.trim();
+  if(!articolo){ toast('Inserisci almeno la descrizione articolo',true); return; }
+  const num      = document.getElementById('ddt-num-field').value.trim() || await nextDDTNum();
+  const destNome = document.getElementById('ddt-dest-nome').value.trim() || document.getElementById('ddt-cli-inp').value.trim() || '—';
+  const imp = parseFloat(document.getElementById('ddt-imp').value)||0;
+  const acc = parseFloat(document.getElementById('ddt-acc').value)||0;
+  const ddt = {
+    id:      'ddt_'+Date.now().toString(),
+    num,
+    data:    document.getElementById('ddt-data').value,
+    cons:    document.getElementById('ddt-cons').value,
+    ora:     document.getElementById('ddt-ora').value,
+    mod:     document.getElementById('ddt-mod').value,
+    causale: document.getElementById('ddt-causale').value || 'Vendita / Consegna Capo',
+    ord_num: document.getElementById('ddt-ordnum').value,
+    dest: {
+      nome: destNome,
+      ind:  document.getElementById('ddt-dest-ind').value.trim(),
+      cit:  document.getElementById('ddt-dest-cit').value.trim(),
+      cf:   document.getElementById('ddt-dest-cf').value.trim(),
+      tel:  document.getElementById('ddt-dest-tel').value.trim(),
+    },
+    art: {
+      desc:    articolo,
+      tes:     document.getElementById('ddt-tessuto').value.trim(),
+      col:     document.getElementById('ddt-colore').value.trim(),
+      detdesc: document.getElementById('ddt-desc').value.trim(),
+      fod:     document.getElementById('ddt-fodero').value.trim(),
+      qty:     document.getElementById('ddt-qty').value||'1',
+    },
+    imp, acc, sal: imp-acc,
+    note: document.getElementById('ddt-note').value.trim(),
+    cr: td()
+  };
+  showLoading(true);
+  await dbSaveDDT(ddt);
+  await dbGetDDT();
+  showLoading(false);
+  closeM('mNuovoDDT');
+  toast('DDT '+num+' salvato! ✓');
+  mostraDDT(ddt);
+}
+
+// ── Mostra preview DDT ──
+function mostraDDT(ddt){
+  const oggi = ddt.data ? fd(ddt.data) : new Date().toLocaleDateString('it-IT');
+  document.getElementById('ddt-title').textContent = ddt.num;
+  const dest = ddt.dest||{};
+  const art  = ddt.art||{};
+  document.getElementById('ddt-body').innerHTML =
+    '<div id="ddt-print-content" style="font-family:DM Sans,sans-serif;padding:36px 40px;max-width:800px;margin:0 auto;">'
+
+    // INTESTAZIONE
+    +'<div style="display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:2px solid #025468;margin-bottom:24px;">'
+      +'<div>'
+        +'<div style="font-family:Cormorant Garamond,serif;font-size:30px;font-weight:500;color:#025468;line-height:1;">Sartoria Korallo</div>'
+        +'<div style="font-size:9px;letter-spacing:.3em;color:#888;text-transform:uppercase;margin-top:2px;">S.r.l. · Milano</div>'
+        +'<div style="font-size:11.5px;color:#555;margin-top:9px;line-height:1.7;">'
+          +SK.ind+'<br>'+SK.ind2+'<br>'
+          +'P.IVA / CF: '+SK.pi+'<br>'
+          +'SDI: '+SK.sdi+' · '+SK.email
+        +'</div>'
+      +'</div>'
+      +'<div style="text-align:right;">'
+        +'<div style="font-family:Cormorant Garamond,serif;font-size:22px;font-weight:500;color:#025468;">DOCUMENTO DI TRASPORTO</div>'
+        +'<div style="font-size:13px;color:#555;margin-top:7px;line-height:1.8;">'
+          +'<strong>N°</strong> '+ddt.num+'<br>'
+          +'<strong>Data:</strong> '+oggi
+          +(ddt.ord_num?'<br><strong>Ordine:</strong> '+ddt.ord_num:'')
+        +'</div>'
+      +'</div>'
+    +'</div>'
+
+    // MITTENTE / DESTINATARIO
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px;">'
+      +'<div style="background:#f8f4ef;border-radius:8px;padding:13px 15px;">'
+        +'<div style="font-size:9.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:7px;">Mittente</div>'
+        +'<div style="font-size:12.5px;line-height:1.7;color:#1c1c1c;">'
+          +'<strong>'+SK.nome+'</strong><br>'+SK.ind+'<br>P.IVA: '+SK.pi
+        +'</div>'
+      +'</div>'
+      +'<div style="background:#f8f4ef;border-radius:8px;padding:13px 15px;">'
+        +'<div style="font-size:9.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:7px;">Destinatario</div>'
+        +'<div style="font-size:12.5px;line-height:1.7;color:#1c1c1c;">'
+          +'<strong>'+(dest.nome||'—')+'</strong>'
+          +(dest.ind?'<br>'+dest.ind:'')
+          +(dest.cit?'<br>'+dest.cit:'')
+          +(dest.tel?'<br>Tel: '+dest.tel:'')
+          +(dest.cf?'<br>CF/P.IVA: '+dest.cf:'')
+        +'</div>'
+      +'</div>'
+    +'</div>'
+
+    // DETTAGLI TRASPORTO
+    +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px;">'
+      +'<div style="border:1px solid #ede7de;border-radius:7px;padding:9px 12px;">'
+        +'<div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:3px;">Data Consegna</div>'
+        +'<div style="font-size:13px;font-weight:500;color:#025468;">'+(ddt.cons?fd(ddt.cons)+(ddt.ora?' alle '+ddt.ora:''):'—')+'</div>'
+      +'</div>'
+      +'<div style="border:1px solid #ede7de;border-radius:7px;padding:9px 12px;">'
+        +'<div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:3px;">Modalità</div>'
+        +'<div style="font-size:13px;font-weight:500;color:#025468;">'+(ddt.mod==='domicilio'?'Consegna a Domicilio':'Ritiro in Sartoria')+'</div>'
+      +'</div>'
+      +'<div style="border:1px solid #ede7de;border-radius:7px;padding:9px 12px;">'
+        +'<div style="font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:3px;">Causale</div>'
+        +'<div style="font-size:13px;font-weight:500;color:#025468;">'+ddt.causale+'</div>'
+      +'</div>'
+    +'</div>'
+
+    // ARTICOLI
+    +'<table style="width:100%;border-collapse:collapse;margin-bottom:22px;">'
+      +'<thead><tr style="background:#025468;color:#fff;">'
+        +'<th style="padding:10px 13px;text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;">Descrizione Articolo</th>'
+        +'<th style="padding:10px 13px;text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;">Materiale</th>'
+        +'<th style="padding:10px 13px;text-align:center;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;">Qtà</th>'
+        +'<th style="padding:10px 13px;text-align:right;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;">Valore</th>'
+      +'</tr></thead>'
+      +'<tbody><tr style="border-bottom:1px solid #ede7de;">'
+        +'<td style="padding:13px;font-size:13px;">'
+          +'<strong>'+(art.desc||'Capo sartoriale')+'</strong>'
+          +(art.detdesc?'<br><span style="color:#888;font-size:12px;">'+art.detdesc+'</span>':'')
+          +(art.col?'<br><span style="color:#888;font-size:12px;">Colore: '+art.col+'</span>':'')
+          +(art.fod?'<br><span style="color:#888;font-size:12px;">Fodero: '+art.fod+'</span>':'')
+        +'</td>'
+        +'<td style="padding:13px;font-size:13px;color:#555;">'+(art.tes||'—')+'</td>'
+        +'<td style="padding:13px;text-align:center;font-size:13px;">'+(art.qty||'1')+'</td>'
+        +'<td style="padding:13px;text-align:right;font-size:13px;font-weight:500;">'+eur(ddt.imp)+'</td>'
+      +'</tr></tbody>'
+    +'</table>'
+
+    // RIEPILOGO
+    +'<div style="display:flex;justify-content:flex-end;margin-bottom:26px;">'
+      +'<div style="min-width:280px;">'
+        +'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede7de;font-size:13px;"><span style="color:#888;">Importo totale</span><span style="font-weight:500;">'+eur(ddt.imp)+'</span></div>'
+        +'<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #ede7de;font-size:13px;"><span style="color:#888;">Acconto ricevuto</span><span style="color:#2d7a4f;font-weight:500;">− '+eur(ddt.acc)+'</span></div>'
+        +'<div style="display:flex;justify-content:space-between;padding:9px 0;font-size:15px;font-weight:700;color:#025468;"><span>Saldo dovuto</span><span>'+eur(ddt.sal)+'</span></div>'
+      +'</div>'
+    +'</div>'
+
+    +(ddt.note?'<div style="background:#f8f4ef;border-radius:7px;padding:11px 14px;font-size:12.5px;margin-bottom:22px;"><strong>Note:</strong> '+ddt.note+'</div>':'')
+
+    // FIRME
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;padding-top:18px;border-top:1px solid #ede7de;">'
+      +'<div style="text-align:center;"><div style="border-top:1px solid #aaa;padding-top:7px;font-size:11px;color:#888;margin-top:38px;">Firma Sartoria Korallo S.r.l.</div></div>'
+      +'<div style="text-align:center;"><div style="border-top:1px solid #aaa;padding-top:7px;font-size:11px;color:#888;margin-top:38px;">Firma Cliente — '+(dest.nome||'')+'</div></div>'
+    +'</div>'
+    +'<div style="text-align:center;margin-top:26px;font-size:10px;color:#aaa;border-top:1px solid #f0ebe2;padding-top:12px;">'
+      +'Sartoria Korallo S.r.l. · P.IVA '+SK.pi+' · SDI: '+SK.sdi+' · '+SK.email+' · generato il '+new Date().toLocaleDateString('it-IT')
+    +'</div>'
+    +'</div>';
+
+  openM('mDDT');
+}
+
+// ── Stampa PDF ──
+function stampaDDT(){
+  const content = document.getElementById('ddt-print-content').innerHTML;
+  const title   = document.getElementById('ddt-title').textContent;
+  const w = window.open('','_blank','width=900,height=700');
+  w.document.write('<!DOCTYPE html><html><head>'
+    +'<meta charset="UTF-8"><title>'+title+'</title>'
+    +'<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">'
+    +'<style>*{margin:0;padding:0;box-sizing:border-box;}body{font-family:DM Sans,sans-serif;background:#fff;color:#1c1c1c;}@media print{@page{margin:15mm;size:A4;}body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}</style>'
+    +'</head><body>'+content+'</body></html>');
+  w.document.close();
+  setTimeout(function(){ w.focus(); w.print(); }, 600);
+}
+
+// ═══════════════════════════════════════════
+// EXPORT CLIENTI CSV
+// ═══════════════════════════════════════════
+function esportaClienti(){
+  const cs = getCli();
+  if(!cs.length){ toast('Nessun cliente da esportare',true); return; }
+  const headers = ['Nome','Cognome','Telefono','Email','Indirizzo','Città','CF','Data Nascita','Note',
+    'Collo','Spalle','Petto','Vita','Fianchi','Manica','Polso','Dorso','L.Giacca','Girovita','L.Pantalone','Cavallo','Coscia','Ginocchio','Fondo','Taglia'];
+  const rows = cs.map(c => {
+    const m = c.mis||{};
+    return [
+      c.nome, c.cogn, c.tel, c.email, c.ind, c.cit, c.cf, c.nasc, c.note,
+      m.col,m.spa,m.pet,m.vit,m.fia,m.man,m.pol,m.dor,m.lgj,m.gir,m.lpn,m.cav,m.cos,m.gin,m.fon,m.tag
+    ].map(v => '"'+(v||'').toString().replace(/"/g,'""')+'"');
+  });
+  const csv = [headers.join(','), ...rows.map(r=>r.join(','))].join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download='clienti_korallo_'+new Date().toISOString().split('T')[0]+'.csv';
+  a.click(); URL.revokeObjectURL(url);
+  toast('Esportazione completata! ✓');
+}
+
+
+// ═══════════════════════════════════════════
+// SU MISURA
+// ═══════════════════════════════════════════
+const MIS_LBL = {'col': 'Collo', 'spa': 'Spalle', 'pet': 'Petto', 'vit': 'Vita', 'fia': 'Fianchi', 'man': 'Manica', 'pol': 'Polso', 'dor': 'Dorso', 'lgj': 'L.Giacca', 'gir': 'Girovita', 'lpn': 'L.Pantalone', 'cav': 'Cavallo', 'cos': 'Coscia', 'gin': 'Ginocchio', 'fon': 'Fondo Pant.', 'tag': 'Taglia'};
+const MIS_IDS = ['col', 'spa', 'pet', 'vit', 'fia', 'man', 'pol', 'dor', 'lgj', 'gir', 'lpn', 'cav', 'cos', 'gin', 'fon', 'tag'];
+
+function misTab(tab){
+  document.getElementById('mis-panel-sch').style.display = tab==='sch'?'block':'none';
+  document.getElementById('mis-panel-mod').style.display = tab==='mod'?'block':'none';
+  const bc = 'padding:9px 20px;font-size:13px;font-weight:500;cursor:pointer;margin-bottom:-2px;border-bottom:2px solid ';
+  document.getElementById('mis-tab-sch').style.cssText = bc+(tab==='sch'?'var(--t);color:var(--t)':'transparent;color:var(--ins)');
+  document.getElementById('mis-tab-mod').style.cssText = bc+(tab==='mod'?'var(--t);color:var(--t)':'transparent;color:var(--ins)');
+}
+
+// ── Cards clienti (una card per cliente con ultime misure) ──
+function renderMisure(){
+  const q = (document.getElementById('q-mis')?.value||'').toLowerCase();
+  const all = getMisure();
+  // Raggruppa per cliente
+  const byClient = {};
+  all.forEach(m => {
+    if(!byClient[m.cli_id]) byClient[m.cli_id] = [];
+    byClient[m.cli_id].push(m);
+  });
+  // Anche clienti senza schede ma in anagrafica (opzionale: mostra solo chi ha schede)
+  const clientiConSchede = Object.keys(byClient);
+  const filtered = clientiConSchede.filter(cliId => {
+    const c = getCli().find(x=>x.id===cliId)||{};
+    const nome = (c.nome||'')+' '+(c.cogn||'');
+    return nome.toLowerCase().includes(q);
+  });
+  const grid = document.getElementById('mis-cards');
+  if(!grid) return;
+  if(!filtered.length){
+    grid.innerHTML='<div style="grid-column:1/-1"><div class="empty"><p>Nessuna scheda misure</p><span>Usa + Nuova Scheda per aggiungere la prima</span></div></div>';
+    return;
+  }
+  grid.innerHTML = filtered.map(cliId => {
+    const c = getCli().find(x=>x.id===cliId)||{};
+    const nome = (c.nome||'')+' '+(c.cogn||'');
+    const schede = byClient[cliId].sort((a,b)=>b.cr.localeCompare(a.cr));
+    const ultima = schede[0];
+    const mis = ultima.mis||{};
+    const pagCol = ultima.pagamento==='Pagato'?'#2d7a4f':ultima.pagamento==='Anticipo versato'?'#b07200':'#c0392b';
+    const misKeys = ['pet','vit','fia','man','spa','lgj'];
+    return '<div class="card" style="padding:0;overflow:hidden;cursor:pointer;" onclick="vediStorico(this.dataset.cid)" data-cid="'+cliId+'">'
+      +'<div style="background:var(--t);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;">'
+        +'<div style="display:flex;align-items:center;gap:10px;">'
+          +'<div style="width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#fff;">'+((c.nome||'?')[0]+(c.cogn||'?')[0]).toUpperCase()+'</div>'
+          +'<div>'
+            +'<div style="font-weight:600;color:#fff;font-size:14px;">'+nome+'</div>'
+            +'<div style="font-size:10.5px;color:rgba(255,255,255,.7);margin-top:1px;">'+schede.length+' scheda'+(schede.length>1?'e':'') + ' · ultima: '+fd(ultima.data)+'</div>'
+          +'</div>'
+        +'</div>'
+        +(ultima.pdf_url?'<span style="font-size:16px;" title="PDF presente">📄</span>':'')
+      +'</div>'
+      +'<div style="padding:12px 15px;">'
+        +'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px;">'
+          + misKeys.map(k => mis[k]?'<div style="text-align:center;background:var(--cr);border-radius:5px;padding:5px 3px;"><div style="font-size:9px;color:var(--ins);text-transform:uppercase;letter-spacing:.08em;">'+MIS_LBL[k]+'</div><div style="font-weight:600;font-size:13px;color:var(--t);">'+mis[k]+'</div></div>':'').filter(Boolean).join('')
+        +'</div>'
+        +(ultima.lavoro?'<div style="font-size:12px;color:var(--ins);margin-bottom:6px;">'+ultima.lavoro+'</div>':'')
+        +'<div style="display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid var(--bd);">'
+          +(ultima.tot?'<div style="font-size:12px;"><span style="color:var(--ins);">Tot: </span><strong>'+eur(ultima.tot)+'</strong>'+(ultima.sal?' · <span style="color:'+pagCol+';">Saldo: '+eur(ultima.sal)+'</span>':'')+'</div>':'<div></div>')
+          +'<button class="btn bp xs no-print" onclick="event.stopPropagation();openNuovaMisura(this.dataset.cid)" data-cid="'+cliId+'">+ Aggiorna</button>'
+        +'</div>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+}
+
+// ── Apri form nuova scheda ──
+async function openNuovaMisura(preCliId){
+  document.getElementById('mis-id').value = '';
+  document.getElementById('mis-data').value = td();
+  document.getElementById('mis-note').value = '';
+  document.getElementById('mis-lavoro').value = '';
+  document.getElementById('mis-tot').value = '';
+  document.getElementById('mis-ant').value = '';
+  document.getElementById('mis-sal').value = '';
+  document.getElementById('mis-pag').value = '';
+  document.getElementById('mis-pdf-nome').textContent = '';
+  document.getElementById('mis-pdf-input').value = '';
+  document.getElementById('mis-pdf-attuale').style.display = 'none';
+  window._misPdfFile = null;
+  window._misPdfKeep = null;
+  MIS_IDS.forEach(k => { const el=document.getElementById('ms-'+k); if(el) el.value=''; });
+  document.getElementById('mis-cli-inp').value = '';
+  document.getElementById('mis-cli-id').value = '';
+  document.getElementById('mis-cli-tag').innerHTML = '';
+  if(preCliId){
+    const c = getCli().find(x=>x.id===preCliId);
+    if(c){
+      const nome = c.nome+' '+c.cogn;
+      document.getElementById('mis-cli-inp').value = nome;
+      document.getElementById('mis-cli-id').value = c.id;
+      document.getElementById('mis-cli-tag').innerHTML = '<span class="bx bpro">✓ '+nome+'</span>';
+      // Pre-fill con ultime misure
+      const last = getMisure().filter(m=>m.cli_id===c.id).sort((a,b)=>b.cr.localeCompare(a.cr))[0];
+      if(last){
+        const mis=last.mis||{};
+        MIS_IDS.forEach(k=>{ const el=document.getElementById('ms-'+k); if(el&&mis[k]) el.value=mis[k]; });
+      }
+    }
+  }
+  document.getElementById('mMisura-t').textContent = preCliId ? 'Nuova Rilevazione' : 'Nuova Scheda Misure';
+  openM('mMisura');
+}
+
+// ── Modifica scheda esistente ──
+function editMisura(id){
+  const m = getMisure().find(x=>x.id===id); if(!m) return;
+  const c = getCli().find(x=>x.id===m.cli_id)||{};
+  const nome = (c.nome||'')+' '+(c.cogn||'');
+  document.getElementById('mis-id').value   = m.id;
+  document.getElementById('mis-cli-id').value = m.cli_id||'';
+  document.getElementById('mis-cli-inp').value = nome;
+  document.getElementById('mis-cli-tag').innerHTML = nome?'<span class="bx bpro">✓ '+nome+'</span>':'';
+  document.getElementById('mis-data').value  = m.data||td();
+  document.getElementById('mis-note').value  = m.note||'';
+  document.getElementById('mis-lavoro').value= m.lavoro||'';
+  document.getElementById('mis-tot').value   = m.tot||'';
+  document.getElementById('mis-ant').value   = m.ant||'';
+  document.getElementById('mis-sal').value   = m.sal||'';
+  document.getElementById('mis-pag').value   = m.pagamento||'';
+  const mis = m.mis||{};
+  MIS_IDS.forEach(k=>{ const el=document.getElementById('ms-'+k); if(el) el.value=mis[k]||''; });
+  // Show existing PDF
+  window._misPdfFile = null;
+  window._misPdfKeep = m.pdf_url||null;
+  if(m.pdf_url){
+    document.getElementById('mis-pdf-attuale').style.display = 'flex';
+    const lnk = document.getElementById('mis-pdf-link');
+    lnk.href = m.pdf_url; lnk.textContent = m.pdf_nome||'Visualizza PDF';
+    document.getElementById('mis-pdf-nome').textContent = '';
+  } else {
+    document.getElementById('mis-pdf-attuale').style.display = 'none';
+  }
+  document.getElementById('mMisura-t').textContent = 'Modifica Scheda — '+fd(m.data);
+  closeM('mMisDetail');
+  openM('mMisura');
+}
+
+function rimuoviPdfMis(){
+  window._misPdfKeep = null;
+  document.getElementById('mis-pdf-attuale').style.display = 'none';
+  document.getElementById('mis-pdf-nome').textContent = 'PDF rimosso';
+}
+
+// ── Apri modal crea nuovo cliente da Su Misura ──
+function openNuovoClienteMis(){
+  closeM('mMisura');
+  document.getElementById('c-id').value='';
+  ['c-nome','c-cogn','c-tel','c-email','c-ind','c-cit','c-cf','c-nasc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+  document.getElementById('mCli-t').textContent='Nuovo Cliente';
+  openM('mCli');
+}
+
+// ── Autocomplete cliente ──
+function acMis(val){
+  const list = document.getElementById('mis-cli-list');
+  if(!val||val.length<1){ list.style.display='none'; return; }
+  const q = val.toLowerCase();
+  const hits = getCli().filter(c=>(c.nome+' '+c.cogn).toLowerCase().includes(q));
+  list.innerHTML='';
+  hits.slice(0,7).forEach(c=>{
+    const d = document.createElement('div'); d.className='aci';
+    d.innerHTML = '<strong>'+c.nome+' '+c.cogn+'</strong>'+(c.tel?' · '+c.tel:'');
+    d.onclick = ()=>{
+      const nome = c.nome+' '+c.cogn;
+      document.getElementById('mis-cli-inp').value = nome;
+      document.getElementById('mis-cli-id').value  = c.id;
+      document.getElementById('mis-cli-tag').innerHTML = '<span class="bx bpro">✓ '+nome+'</span>';
+      const last = getMisure().filter(m=>m.cli_id===c.id).sort((a,b)=>b.cr.localeCompare(a.cr))[0];
+      if(last){ const mis=last.mis||{}; MIS_IDS.forEach(k=>{ const el=document.getElementById('ms-'+k); if(el&&mis[k]) el.value=mis[k]; }); }
+      list.style.display='none';
+    };
+    list.appendChild(d);
+  });
+  list.style.display = list.children.length ? 'block' : 'none';
+}
+
+function calcMisSaldo(){
+  const t = parseFloat(document.getElementById('mis-tot').value)||0;
+  const a = parseFloat(document.getElementById('mis-ant').value)||0;
+  document.getElementById('mis-sal').value = (t-a).toFixed(2);
+}
+
+function onMisPdfSelect(input){
+  const file = input.files[0]; if(!file) return;
+  window._misPdfFile = file;
+  document.getElementById('mis-pdf-nome').textContent = '✓ '+file.name;
+}
+
+// ── Salva scheda (nuova o modifica) ──
+async function salvaMisura(){
+  const cliId = document.getElementById('mis-cli-id').value;
+  if(!cliId){ toast('Seleziona un cliente',true); return; }
+  showLoading(true);
+  const mis = {};
+  MIS_IDS.forEach(k=>{ const v=document.getElementById('ms-'+k)?.value; if(v) mis[k]=v; });
+  // Gestione PDF
+  let pdfUrl = window._misPdfKeep||null;
+  let pdfNome = null;
+  if(window._misPdfFile){
+    const file = window._misPdfFile;
+    const path = cliId+'/'+Date.now()+'_'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    const {data:upData, error:upErr} = await sb.storage.from('misure').upload(path, file, {upsert:true});
+    if(upErr){ toast('Errore upload: '+upErr.message, true); showLoading(false); return; }
+    const {data:urlData} = sb.storage.from('misure').getPublicUrl(path);
+    pdfUrl  = urlData?.publicUrl||null;
+    pdfNome = file.name;
+  }
+  const editId = document.getElementById('mis-id').value;
+  const scheda = {
+    id:        editId || 'mis_'+Date.now().toString(),
+    cli_id:    cliId,
+    data:      document.getElementById('mis-data').value,
+    note:      document.getElementById('mis-note').value.trim(),
+    lavoro:    document.getElementById('mis-lavoro').value.trim(),
+    tot:       parseFloat(document.getElementById('mis-tot').value)||0,
+    ant:       parseFloat(document.getElementById('mis-ant').value)||0,
+    sal:       parseFloat(document.getElementById('mis-sal').value)||0,
+    pagamento: document.getElementById('mis-pag').value,
+    mis,
+    pdf_url:   pdfUrl,
+    pdf_nome:  pdfNome || (editId ? getMisure().find(x=>x.id===editId)?.pdf_nome : null),
+    cr:        editId ? (getMisure().find(x=>x.id===editId)?.cr||td()) : td()
+  };
+  await dbSaveMisura(scheda);
+  // Aggiorna misure anche sulla scheda cliente
+  const cs=getCli(); const ci=cs.findIndex(x=>x.id===cliId);
+  if(ci>=0){ cs[ci].mis=mis; await dbSaveCli(cs[ci]); await dbGetClienti(); }
+  await dbGetMisure();
+  showLoading(false);
+  closeM('mMisura');
+  toast(editId?'Scheda aggiornata! ✓':'Scheda salvata! ✓');
+  renderMisure();
+}
+
+// ── Storico schede di un cliente ──
+function vediStorico(cliId){
+  const c = getCli().find(x=>x.id===cliId)||{};
+  const nome = (c.nome||'')+' '+(c.cogn||'');
+  const schede = getMisure().filter(m=>m.cli_id===cliId).sort((a,b)=>b.cr.localeCompare(a.cr));
+  document.getElementById('mMisDetail-t').textContent = nome;
+  document.getElementById('mMisDetail-btn').onclick = ()=>{ closeM('mMisDetail'); openNuovaMisura(cliId); };
+  if(!schede.length){
+    document.getElementById('mMisDetail-body').innerHTML='<div class="empty"><p>Nessuna scheda</p></div>';
+    openM('mMisDetail'); return;
+  }
+  document.getElementById('mMisDetail-body').innerHTML = schede.map((m,i)=>{
+    const mis = m.mis||{};
+    const prev = schede[i+1]?.mis||{};
+    const pagCol = m.pagamento==='Pagato'?'#2d7a4f':m.pagamento==='Anticipo versato'?'#b07200':'#c0392b';
+    const misHtml = Object.entries(MIS_LBL).filter(([k])=>mis[k]).map(([k,l])=>{
+      const val=mis[k]; const old=prev[k];
+      const diff = old&&val!==old?' <span style="font-size:10px;color:'+(parseFloat(val)>parseFloat(old)?'#c0392b':'#2d7a4f')+';">'+(parseFloat(val)>parseFloat(old)?'+':'')+(parseFloat(val)-parseFloat(old)).toFixed(1)+'</span>':'';
+      return '<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px solid var(--bd);font-size:12.5px;"><span style="color:var(--ins);">'+l+'</span><span style="font-weight:500;">'+val+(k==='tag'?'':' cm')+diff+'</span></div>';
+    }).join('');
+    return '<div style="background:var(--cr);border-radius:9px;padding:14px;margin-bottom:12px;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">'
+        +'<div>'
+          +'<span style="font-weight:600;color:var(--t);font-size:14px;">'+fd(m.data)+(i===0?' <span style="font-size:10px;background:#025468;color:#fff;padding:2px 7px;border-radius:10px;margin-left:5px;">Ultima</span>':'')+'</span>'
+          +(m.lavoro?'<div style="font-size:12px;color:var(--ins);margin-top:2px;">'+m.lavoro+'</div>':'')
+        +'</div>'
+        +'<div style="display:flex;gap:5px;align-items:center;">'
+          +(m.pdf_url?'<a href="'+m.pdf_url+'" target="_blank" class="btn bh xs">📄 PDF</a>':'')
+          +'<button class="btn bh xs" data-id="'+m.id+'" onclick="editMisura(this.dataset.id)">✏ Modifica</button>'
+          +'<button class="btn bd xs" data-id="'+m.id+'" onclick="delMisura(this.dataset.id)">×</button>'
+        +'</div>'
+      +'</div>'
+      +(m.note?'<div style="font-size:11.5px;color:#888;font-style:italic;margin-bottom:7px;">'+m.note+'</div>':'')
+      +misHtml
+      +(m.tot?'<div style="margin-top:9px;padding-top:7px;border-top:1px solid var(--bd);display:flex;gap:16px;font-size:12.5px;">'
+        +'<span><span style="color:var(--ins);">Totale:</span> <strong>'+eur(m.tot)+'</strong></span>'
+        +(m.ant?'<span><span style="color:var(--ins);">Anticipo:</span> <strong>'+eur(m.ant)+'</strong></span>':'')
+        +(m.sal!==undefined?'<span><span style="color:var(--ins);">Saldo:</span> <strong style="color:'+pagCol+';">'+eur(m.sal)+'</strong></span>':'')
+        +(m.pagamento?'<span style="font-weight:600;color:'+pagCol+';">'+m.pagamento+'</span>':'')
+      +'</div>':'')
+    +'</div>';
+  }).join('');
+  openM('mMisDetail');
+}
+
+async function delMisura(id){
+  if(!confirm('Eliminare questa scheda?')) return;
+  showLoading(true);
+  await dbDelMisura(id);
+  await dbGetMisure();
+  showLoading(false);
+  toast('Scheda eliminata');
+  renderMisure();
+  closeM('mMisDetail');
+}
+
+// ── MODELLI ──
+function renderModelli(){
+  const q = (document.getElementById('q-mod')?.value||'').toLowerCase();
+  const list = getModelli().filter(m=>(m.nome+' '+(m.tipo||'')).toLowerCase().includes(q));
+  const grid = document.getElementById('mis-modelli-grid');
+  if(!grid) return;
+  if(!list.length){ grid.innerHTML='<div style="grid-column:1/-1"><div class="empty"><p>Nessun modello</p><span>Aggiungi template misure di riferimento</span></div></div>'; return; }
+  grid.innerHTML = list.map((m,i)=>{
+    const mis=m.mis||{};
+    return '<div class="card" style="padding:16px;">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">'
+        +'<div><div style="font-weight:600;font-size:14px;">'+m.nome+'</div>'
+        +(m.tipo?'<div style="font-size:11px;color:var(--ins);margin-top:2px;">'+m.tipo+'</div>':'')
+        +(m.desc?'<div style="font-size:11.5px;color:#888;margin-top:2px;">'+m.desc+'</div>':'')+'</div>'
+        +'<div style="display:flex;gap:5px;">'
+          +'<button class="btn bh xs" data-idx="'+i+'" onclick="editModello(this.dataset.idx)">✏</button>'
+          +'<button class="btn bd xs" data-idx="'+i+'" onclick="delModello(this.dataset.idx)">×</button>'
+        +'</div>'
+      +'</div>'
+      +Object.entries(MIS_LBL).filter(([k])=>mis[k]).map(([k,l])=>
+        '<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;border-bottom:1px solid var(--bd);"><span style="color:var(--ins);">'+l+'</span><span style="font-weight:500;">'+mis[k]+(k==='tag'?'':' cm')+'</span></div>'
+      ).join('')
+    +'</div>';
+  }).join('');
+}
+
+function openNuovoModello(){
+  document.getElementById('mod-id').value=''; document.getElementById('mod-nome').value='';
+  document.getElementById('mod-tipo').value=''; document.getElementById('mod-desc').value='';
+  MIS_IDS.forEach(k=>{ const el=document.getElementById('md-'+k); if(el) el.value=''; });
+  document.getElementById('mModello-t').textContent='Nuovo Modello'; openM('mModello');
+}
+
+function editModello(idx){
+  const m=getModelli()[parseInt(idx)]; if(!m) return;
+  document.getElementById('mod-id').value=m.id||''; document.getElementById('mod-nome').value=m.nome||'';
+  document.getElementById('mod-tipo').value=m.tipo||''; document.getElementById('mod-desc').value=m.desc||'';
+  const mis=m.mis||{}; MIS_IDS.forEach(k=>{ const el=document.getElementById('md-'+k); if(el) el.value=mis[k]||''; });
+  document.getElementById('mModello-t').textContent='Modifica Modello'; openM('mModello');
+}
+
+function salvaModello(){
+  const nome=document.getElementById('mod-nome').value.trim();
+  if(!nome){ toast('Inserisci il nome',true); return; }
+  const mis={}; MIS_IDS.forEach(k=>{ const v=document.getElementById('md-'+k)?.value; if(v) mis[k]=v; });
+  const editId=document.getElementById('mod-id').value;
+  const m={id:editId||'mod_'+Date.now(),nome,tipo:document.getElementById('mod-tipo').value,desc:document.getElementById('mod-desc').value.trim(),mis};
+  let list=getModelli();
+  if(editId) list=list.map(x=>x.id===editId?m:x); else list.push(m);
+  saveModelli(list); closeM('mModello'); toast(editId?'Modello aggiornato!':'Modello salvato!'); renderModelli();
+}
+
+function delModello(idx){
+  if(!confirm('Eliminare?')) return;
+  const list=getModelli(); list.splice(parseInt(idx),1); saveModelli(list); renderModelli(); toast('Modello eliminato');
+}
+
+
+// ═══════════════════════════════════════════
+// INIT — carica dati da Supabase
+// ═══════════════════════════════════════════
+async function initApp(){
+  showLoading(true);
+  try {
+    const [cs,os,as,ds,ms] = await Promise.all([dbGetClienti(), dbGetOrdini(), dbGetApp(), dbGetDDT(), dbGetMisure()]);
+    CACHE.C = cs; CACHE.O = os; CACHE.A = as; CACHE.D = ds; CACHE.MS = ms;
+  } catch(e){ toast('Errore connessione Supabase',true); console.error(e); }
+  showLoading(false);
+  updateCityFil();
+  renderDash();
+}
+
+function showLoading(show){
+  let el = document.getElementById('loading-overlay');
+  if(!el){
+    el = document.createElement('div');
+    el.id = 'loading-overlay';
+    el.style.cssText = 'position:fixed;inset:0;background:rgba(2,84,104,.85);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:DM Sans,sans-serif;';
+    el.innerHTML = '<div style="font-family:\'Cormorant Garamond\',serif;font-size:28px;font-weight:500;margin-bottom:16px;">Sartoria Korallo</div><div style="font-size:13px;opacity:.8;letter-spacing:.1em;">Caricamento dati...</div><div style="margin-top:18px;width:36px;height:36px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;"></div><style>@keyframes spin{to{transform:rotate(360deg);}}</style>';
+    document.body.appendChild(el);
+  }
+  el.style.display = show ? 'flex' : 'none';
+}
+
+initApp();
+</script>
+</body>
+</html>
